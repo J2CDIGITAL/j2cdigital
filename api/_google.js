@@ -52,7 +52,11 @@ async function ocupados(token, de, ate) {
     }),
   });
   const cal = Object.values(j.calendars || {})[0] || {};
-  if (cal.errors && cal.errors.length) throw new Error('agenda_inacessivel: ' + cal.errors.map((e) => e.reason).join(','));
+  if (cal.errors && cal.errors.length) {
+    // Mostra nos registros qual é a agenda da conta autorizada, para conferir com a que foi cadastrada.
+    const p = await gcal('/calendars/primary/events?maxResults=1&fields=summary', token).catch((e) => ({ summary: String(e.message) }));
+    throw new Error('agenda_inacessivel: ' + cal.errors.map((e) => e.reason).join(',') + '. Cadastrada: ' + (process.env.CALENDAR_ID || 'primary') + '. Da conta autorizada: ' + p.summary);
+  }
   return (cal.busy || []).map((b) => [Date.parse(b.start), Date.parse(b.end)]);
 }
 const livre = (busy, ini) => !busy.some(([a, b]) => ini < b && ini + DURACAO_MIN * 60000 > a);
