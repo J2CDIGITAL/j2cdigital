@@ -602,8 +602,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       .catch(function(){clearTimeout(to);fim(reply(t),false)})
   }
   function open(mode){cw.classList.add('on');fab.setAttribute('aria-expanded','true');
-    if(!started){started=true;add(GREET,'bot');if(mode!=='agendar')setChips(MAIN)}
-    if(mode==='agendar'&&st.mode===''){agendar()}
+    if(!started){started=true;add(GREET,'bot');setChips(MAIN)}
     setTimeout(function(){ci.focus()},50)}
   function close(){cw.classList.remove('on');fab.setAttribute('aria-expanded','false')}
   fab.addEventListener('click',function(){cw.classList.contains('on')?close():open()});
