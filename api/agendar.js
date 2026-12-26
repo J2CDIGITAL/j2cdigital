@@ -60,6 +60,7 @@ module.exports = async (req, res) => {
     });
     res.status(200).json({ ok: true });
   } catch (e) {
+    console.error(JSON.stringify({ tag: 'agendar', erro: String(e && e.message).slice(0, 400) }));
     res.status(500).json({ erro: 'indisponivel' });
   }
 };

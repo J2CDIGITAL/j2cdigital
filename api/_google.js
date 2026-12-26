@@ -13,7 +13,9 @@ async function accessToken() {
     }),
   });
   const j = await r.json();
-  if (!j.access_token) throw new Error('token_google');
+  if (!j.access_token) throw new Error('token_google: ' + (j.error || r.status) + ' ' + String(j.error_description || '').slice(0, 120));
+  // Sem a permissão de criar eventos dá para ler os horários, mas não reservar. Melhor avisar logo.
+  if (j.scope && !/auth\/calendar(\.events)?(\s|$)/.test(j.scope)) throw new Error('sem_permissao_de_criar_eventos. Permissoes recebidas: ' + j.scope);
   return j.access_token;
 }
 
@@ -23,7 +25,7 @@ async function gcal(path, token, opts = {}) {
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error('google_' + r.status);
+  if (!r.ok) throw new Error('google_' + r.status + ': ' + String((j.error && j.error.message) || '').slice(0, 200) + ' [' + String((j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason) || '') + ']');
   return j;
 }
 
@@ -50,6 +52,7 @@ async function ocupados(token, de, ate) {
     }),
   });
   const cal = Object.values(j.calendars || {})[0] || {};
+  if (cal.errors && cal.errors.length) throw new Error('agenda_inacessivel: ' + cal.errors.map((e) => e.reason).join(','));
   return (cal.busy || []).map((b) => [Date.parse(b.start), Date.parse(b.end)]);
 }
 const livre = (busy, ini) => !busy.some(([a, b]) => ini < b && ini + DURACAO_MIN * 60000 > a);

@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
     }
     res.status(200).json({ dias: out });
   } catch (e) {
+    console.error(JSON.stringify({ tag: 'horarios', erro: String(e && e.message).slice(0, 400) }));
     res.status(500).json({ erro: 'indisponivel' });
   }
 };
