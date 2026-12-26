@@ -626,6 +626,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function linkar(t){var e=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');e=e.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40)+(u.length>48?'…':'')+'</a>'});return e.replace(/\n/g,'<br>')}
   function send(t){
     t=(t||'').trim();if(!t)return;add(t,'me');ci.value='';chips.innerHTML='';
+    if(st.mode&&/desist|(n[aã]o quero|n[aã]o vou) (mais )?(agendar|marcar)|(quero|prefiro|vou)( s[oó]| apenas| somente)? (comprar|contratar|assinar)/i.test(t))st.mode='';
     var etapa=flow(t);if(etapa==='')return;etapa=etapa||'';
     // Só abre a agenda direto quando o pedido é claramente esse; o resto a IA interpreta.
     if(!etapa&&/^(sim,? )?(eu )?(quero|queria|gostaria de|pode|vamos|desejo)?\s*(agendar|marcar)(\s+(a|uma|minha))?(\s+(v[ií]deo ?chamada|reuni[aã]o|conversa|hor[aá]rio))?( gratuita)?( com o joelce)?[.! ]*$/i.test(t)){agendar();return}
