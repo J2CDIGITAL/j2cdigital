@@ -556,7 +556,12 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   var DN=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
   function demoDias(){var out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0){var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);out.push({date:d.getFullYear()+'-'+m+'-'+dd,label:DN[d.getDay()]+', '+dd+'/'+m,slots:['18:00','18:30','19:00','19:30','20:00','20:30']})}}return out}
   function typing(fn){var tp=document.createElement('div');tp.className='b bot';tp.textContent='Digitando...';cm.appendChild(tp);cm.scrollTop=cm.scrollHeight;setTimeout(function(){tp.remove();fn()},650)}
-  function fail(){chips.innerHTML='';st.mode='';add('Não consegui acessar a agenda agora. Pode me chamar no WhatsApp que o Joelce confirma o horário com você: <a href="'+WA+'" target="_blank" rel="noopener">falar no WhatsApp</a>','bot',true)}
+  function fail(){chips.innerHTML='';
+    var tem=st.day&&st.time&&st.name,txt=tem?'Olá! Sou '+(st.full||st.name)+' e quero confirmar a videochamada de '+st.day.label+', às '+st.time+'.':'Olá! Quero agendar a videochamada gratuita.';
+    st.mode='';
+    add((tem?st.name+', a sua escolha está anotada aqui, mas a agenda não respondeu e a reserva ainda não foi concluída. ':'A agenda não respondeu agora. ')+'Toque no link e envie a mensagem pronta, que o Joelce confirma o horário com você: <a href="'+WA+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">confirmar pelo WhatsApp</a>','bot',true);
+    HIST.push({role:'assistant',content:'(A reserva não foi concluída por falha na agenda. A pessoa recebeu um link do WhatsApp com a mensagem pronta para o Joelce confirmar'+(tem?' '+st.day.label+' às '+st.time:'')+'.)'});
+    setChips(MAIN)}
   var AG=[],HIST=[];
   var RES={dia:'Os dias livres estão nos botões abaixo. Qual deles é melhor para você?',hora:'Estes são os horários livres nesse dia. Qual você prefere?',nome:'O nome serve para identificar a sua reserva. Como você se chama?',whatsapp:'É pelo WhatsApp que o Joelce envia o link e a equipe acompanha você. Se preferir, chame a J2C em '+WA+'. Qual é o seu número com DDD?',confirmacao:'Para concluir a reserva, falta só confirmar se o número está correto.'};
   function agendar(){
@@ -603,7 +608,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     typing(function(){
       fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dia:st.day.date,hora:st.time,nome:st.full||st.name,whatsapp:st.tel.raw,site:''})})
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
-      .then(function(o){if(o.j.ok){add(msg,'bot');setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})}
+      .then(function(o){if(o.j.ok){add(msg,'bot');HIST.push({role:'assistant',content:'(Videochamada reservada para '+st.day.label+' às '+st.time+'. O Joelce envia o link pelo WhatsApp.)'});setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})}
         else if(o.s===409){add('Esse horário acabou de ser ocupado por outra pessoa. Vamos escolher outro?','bot');agendar()}
         else fail()}).catch(fail)})
   }
