@@ -78,7 +78,7 @@ async function sistemaFinal() {
 }
 
 function etapaDica(e) {
-  if (e === 'whatsapp') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o WhatsApp, mas fez uma pergunta ou objeção. Responda de forma completa e persuasiva, começando por "Sim" quando fizer sentido e usando o gatilho da razão (o motivo verdadeiro: o Joelce envia o link da videochamada pelo WhatsApp, a equipe dá suporte e traz mais clareza para a decisão; sem o número não há como enviar o link). Respeite se ela preferir outra forma: ofereça o WhatsApp da J2C (https://wa.me/558588990463) como alternativa. Termine pedindo o número com DDD. NÃO escreva [AGENDAR].';
+  if (e === 'whatsapp') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o WhatsApp, mas fez uma pergunta ou objeção. Responda de forma completa e persuasiva, começando por "Sim" quando fizer sentido e usando o gatilho da razão (o motivo verdadeiro: o Joelce envia o link da videochamada pelo WhatsApp, a equipe dá suporte e traz mais clareza para a decisão; sem o número não há como enviar o link). Respeite se ela preferir outra forma: ofereça o WhatsApp da J2C (https://wa.me/558588990463) como alternativa. O dia e o horário já foram escolhidos: não faça perguntas sobre o negócio agora. A ÚNICA pergunta da resposta é a última frase e pede o WhatsApp com DDD para concluir a reserva, com palavras diferentes das que já usou. No máximo 4 frases. NÃO escreva [AGENDAR].';
   if (e === 'nome') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o nome, mas fez uma pergunta. Responda com persuasão ética e a razão do pedido, e termine pedindo o nome. NÃO escreva [AGENDAR].';
   return '';
 }
