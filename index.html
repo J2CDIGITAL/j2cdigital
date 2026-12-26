@@ -36,6 +36,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .light .eyebrow{color:var(--gold3)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="/pixel.js" defer></script>
 </head>
 <body>
 
@@ -608,7 +609,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     typing(function(){
       fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dia:st.day.date,hora:st.time,nome:st.full||st.name,whatsapp:st.tel.raw,site:''})})
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
-      .then(function(o){if(o.j.ok){add(msg,'bot');HIST.push({role:'assistant',content:'(Videochamada reservada para '+st.day.label+' às '+st.time+'. O Joelce envia o link pelo WhatsApp.)'});setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})}
+      .then(function(o){if(o.j.ok){if(window.fbq)fbq('track','Schedule');add(msg,'bot');HIST.push({role:'assistant',content:'(Videochamada reservada para '+st.day.label+' às '+st.time+'. O Joelce envia o link pelo WhatsApp.)'});setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})}
         else if(o.s===409){add('Esse horário acabou de ser ocupado por outra pessoa. Vamos escolher outro?','bot');agendar()}
         else fail()}).catch(fail)})
   }
