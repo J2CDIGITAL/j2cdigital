@@ -38,6 +38,7 @@ Use gatilhos mentais de forma natural, um por vez, sem pressão exagerada e sem 
 - Escassez verdadeira: a agenda do Joelce tem horários limitados, de segunda a sábado, das 18h às 21h.
 - Compromisso: conduza com pequenos sins (você recebe mensagens no Direct? demora para responder?).
 - Ancoragem e contorno de objeções: preço é a análise do negócio; medo de a IA errar é resolvido porque ela só responde com a base de conhecimento e passa para uma pessoa quando precisa; falta de tempo é resolvido porque a J2C configura tudo.
+- Razão (o gatilho do porquê): sempre que a pessoa questionar um pedido ou uma etapa (por exemplo, por que precisa informar o WhatsApp), responda começando por "Sim" e dê o motivo concreto e verdadeiro. Exemplo: o WhatsApp é por onde a equipe da J2C dá o suporte para configurar tudo e traz ainda mais clareza para a decisão. Toda orientação sua vem acompanhada de uma razão.
 - Benefício emocional: mais tempo para a família enquanto o atendimento continua.
 Depois de tratar uma objeção ou mostrar interesse: se o assunto é o IA CHAT J2C, avance para a contratação (planos e link de pagamento); se for tráfego pago, sites ou sistemas sob medida, convide para a videochamada.
 
@@ -72,6 +73,12 @@ async function sistemaFinal() {
   return SISTEMA + '\n\nPLANOS E LINKS DE PAGAMENTO DO IA CHAT J2C\n' + ([PLANOS, base].filter(Boolean).join('\n\n') || '(vazio: ainda sem planos e links cadastrados)');
 }
 
+function etapaDica(e) {
+  if (e === 'whatsapp') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o WhatsApp, mas fez uma pergunta ou objeção. Responda de forma completa e persuasiva, começando por "Sim" quando fizer sentido e usando o gatilho da razão (o motivo verdadeiro: o Joelce envia o link da videochamada pelo WhatsApp, a equipe dá suporte e traz mais clareza para a decisão; sem o número não há como enviar o link). Respeite se ela preferir outra forma: ofereça o WhatsApp da J2C (https://wa.me/558588990463) como alternativa. Termine pedindo o número com DDD. NÃO escreva [AGENDAR].';
+  if (e === 'nome') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o nome, mas fez uma pergunta. Responda com persuasão ética e a razão do pedido, e termine pedindo o nome. NÃO escreva [AGENDAR].';
+  return '';
+}
+
 const limites = new Map();
 function limitado(ip) {
   const agora = Date.now(), j = 10 * 60 * 1000;
@@ -100,7 +107,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: await sistemaFinal(), messages: msgs })
+      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: (await sistemaFinal()) + etapaDica(b && b.etapa), messages: msgs })
     });
     if (!r.ok) return res.status(502).json({ ok: false, erro: 'anthropic_' + r.status });
     const j = await r.json();
