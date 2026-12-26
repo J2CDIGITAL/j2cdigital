@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
       method: 'POST',
       body: JSON.stringify({
         summary: `Videochamada J2C Digital: ${nome}`,
-        description: `Lead agendado pelo site.\nNome: ${nome}\nWhatsApp: ${fmt}\nAbrir conversa: https://wa.me/55${zap}\n\nEnviar o link da videochamada para o WhatsApp acima.`,
+        description: `Lead agendado pelo ${String(b.origem||'').replace(/[^A-Za-z ]/g,'').slice(0,20)==='Instagram'?'Instagram (IA do Direct)':'site'}.\nNome: ${nome}\nWhatsApp: ${fmt}\nAbrir conversa: https://wa.me/55${zap}\n\nEnviar o link da videochamada para o WhatsApp acima.`,
         start: { dateTime: iso(ini), timeZone: 'America/Fortaleza' },
         end: { dateTime: iso(fim), timeZone: 'America/Fortaleza' },
         reminders: {
