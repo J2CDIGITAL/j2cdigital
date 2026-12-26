@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODELO, max_tokens: 450, system: SISTEMA, messages: msgs })
+      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: SISTEMA, messages: msgs })
     });
     if (!r.ok) return res.status(502).json({ ok: false, erro: 'anthropic_' + r.status });
     const j = await r.json();
