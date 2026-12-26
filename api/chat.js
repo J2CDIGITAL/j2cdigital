@@ -137,7 +137,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: await montarSistema(msgs[msgs.length - 1].content, b), messages: msgs })
+      body: JSON.stringify({ model: MODELO, max_tokens: 2000, output_config: { effort: "low" }, system: await montarSistema(msgs[msgs.length - 1].content, b), messages: msgs })
     });
     if (!r.ok) return res.status(502).json({ ok: false, erro: 'anthropic_' + r.status });
     const j = await r.json();
@@ -145,6 +145,8 @@ module.exports = async (req, res) => {
     const agendar = /\[AGENDAR\]/i.test(t);
     const sair = /\[SAIR\]/i.test(t);
     t = t.replace(/\[(AGENDAR|SAIR)\]/gi, '').trim();
+    // Se a resposta bater no limite de tamanho, termina na última frase completa, nunca no meio de uma palavra.
+    if (j.stop_reason === 'max_tokens') { const m = t.match(/^[\s\S]*[.!?](?=\s|$)/); if (m) t = m[0]; }
     if (!t) return res.status(502).json({ ok: false, erro: 'vazio' });
     return res.status(200).json({ ok: true, texto: t, agendar, sair });
   } catch (e) {
