@@ -1,5 +1,5 @@
-// Atendente de IA do site J2C Digital. Usa o AI Gateway da Vercel (sem chave da Anthropic no código).
-const MODELO = process.env.CHAT_MODEL || 'anthropic/claude-haiku-4.5';
+// Atendente de IA do site J2C Digital. Usa a API da Anthropic com a chave ANTHROPIC_API_KEY (variável de ambiente da Vercel).
+const MODELO = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const SISTEMA = `Você é o assistente de IA da J2C Digital, atendendo visitantes do site j2cdigital.com. Responda sempre em português do Brasil, com linguagem clara, cordial e profissional, sem gírias e sem abreviações como "pra".
 
 Sobre a J2C Digital: empresa de marketing digital e tecnologia, de Fortaleza, que atende o Brasil e o mundo, liderada por Joelce Cunha (mais de 26 anos de experiência) com seu filho Joel. A J2C integra tudo isso, e o cliente pode contratar tudo junto ou escolher só o que faz sentido hoje:
@@ -42,17 +42,17 @@ module.exports = async (req, res) => {
     .map(m => ({ role: m.role, content: m.content.slice(0, 600) }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return res.status(400).json({ ok: false });
-  const chave = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  const chave = process.env.ANTHROPIC_API_KEY;
   if (!chave) return res.status(503).json({ ok: false, erro: 'sem_chave' });
   try {
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + chave },
-      body: JSON.stringify({ model: MODELO, max_tokens: 350, temperature: 0.5, messages: [{ role: 'system', content: SISTEMA }, ...msgs] })
+      headers: { 'Content-Type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: MODELO, max_tokens: 350, temperature: 0.5, system: SISTEMA, messages: msgs })
     });
-    if (!r.ok) return res.status(502).json({ ok: false, erro: 'gateway_' + r.status });
+    if (!r.ok) return res.status(502).json({ ok: false, erro: 'anthropic_' + r.status });
     const j = await r.json();
-    let t = (((j.choices || [])[0] || {}).message || {}).content || '';
+    let t = ((j.content || []).filter(c => c.type === 'text').map(c => c.text).join('')) || '';
     const agendar = /\[AGENDAR\]/i.test(t);
     t = t.replace(/\[AGENDAR\]/gi, '').trim();
     if (!t) return res.status(502).json({ ok: false, erro: 'vazio' });
