@@ -532,7 +532,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   var GREET='Oi! Sou o assistente de IA da J2C Digital.\n\nImportante você entender: seus clientes vão ser atendidos por mim, no seu site ou no seu Instagram. Vou enviar mensagem no Direct para quem comentar nos seus posts, responder os comentários para gerar mais engajamento, enviar links de pagamento e usar estratégias persuasivas para vender e agendar com eles, conforme a necessidade do seu negócio.\n\nEntão, qual dúvida posso tirar?';
   function add(txt,who,html){var d=document.createElement('div');d.className='b '+who;if(html)d.innerHTML=txt;else{d.textContent=txt;d.style.whiteSpace='pre-line'}cm.appendChild(d);cm.scrollTop=cm.scrollHeight}
   function setChips(list,fn){chips.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){(fn||send)(c)});chips.appendChild(b)})}
-  var MAIN=['Quero agendar uma videochamada','Como funciona a IA?','Tráfego pago','Sites e sistemas'];
+  var MAIN=['Quero contratar o IA CHAT J2C','Como funciona a IA?','Tráfego pago','Sites e sistemas','Quero agendar uma videochamada'];
   var R=[
     [/pre[cç]o|valor|quanto|plano|invest|custa/,'Os valores dependem da análise do seu negócio. Por isso fazemos primeiro uma videochamada gratuita, sem compromisso. Posso agendar agora?'],
     [/como funciona|atendimento|direct|instagram|whatsapp|chat|\bia\b/,'Eu respondo as mensagens e comentários do seu Instagram ou site 24 horas por dia: converso, tiro dúvidas, envio link de pagamento, agendo e chamo você quando for preciso. Quer ver isso funcionando no seu negócio?'],
