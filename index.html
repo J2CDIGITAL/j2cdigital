@@ -361,7 +361,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .tcard .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#14110a;background:linear-gradient(135deg,var(--gold2),var(--gold3))}
 .tcard strong{font-size:17px}
 .tcard span{font-size:14px;color:#b4b4be}
-.tcard a{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--gold2);border:1px solid var(--gold3);padding:10px 16px;border-radius:999px;width:fit-content}
+.tcard video{width:100%;aspect-ratio:9/16;max-height:520px;object-fit:cover;border-radius:12px;background:#000}.tcard .who{display:flex;gap:12px;align-items:center}.tcard .who .av{width:44px;height:44px;font-size:17px;flex:none}.tcard a{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--gold2);border:1px solid var(--gold3);padding:10px 16px;border-radius:999px;width:fit-content}
 .tcard a:hover{background:rgba(212,175,55,.12)}
 @media (max-width:900px){.tgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tgrid{grid-template-columns:1fr}}
@@ -370,14 +370,14 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   <div class="wrap">
     <p class="eyebrow">Resultados</p>
     <h2>Quem trabalha com a J2C conta como foi</h2>
-    <p class="intro">Depoimentos em vídeo de clientes. Nesta prévia, cada botão abre o vídeo no site atual. No site novo, eles tocam aqui mesmo.</p>
+    <p class="intro">Depoimentos em vídeo de clientes. Toque no vídeo para assistir aqui mesmo.</p>
     <div class="tgrid">
-      <div class="tcard"><div class="av">T</div><div><strong>Dra. Thaís Melo</strong><br><span>Cirurgiã-dentista</span></div><a href="https://www.j2cdigital.com/depoimento-thais-melo.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
-      <div class="tcard"><div class="av">J</div><div><strong>Jaqueline</strong><br><span>Jackie Brows &amp; Beyond</span></div><a href="https://www.j2cdigital.com/depoimento-jaqueline.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
-      <div class="tcard"><div class="av">M</div><div><strong>Michelle</strong><br><span>Cliente J2C</span></div><a href="https://www.j2cdigital.com/depoimento-michelle.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
-      <div class="tcard"><div class="av">M</div><div><strong>Michelle</strong><br><span>Consultoria estratégica</span></div><a href="https://www.j2cdigital.com/depoimento-michelle-consultoria.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
-      <div class="tcard"><div class="av">A</div><div><strong>Alexandre</strong><br><span>Cliente J2C</span></div><a href="https://www.j2cdigital.com/depoimento-alexandre.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
-      <div class="tcard"><div class="av">C</div><div><strong>Carla</strong><br><span>Cliente J2C</span></div><a href="https://www.j2cdigital.com/depoimento-carla.mp4" target="_blank" rel="noopener">▶ Assistir depoimento</a></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-thais-melo.jpg" src="depoimento-thais-melo.mp4"></video><div class="who"><div class="av">T</div><div><strong>Dra. Thaís Melo</strong><br><span>Cirurgiã-dentista</span></div></div></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-jaqueline.jpg" src="depoimento-jaqueline.mp4"></video><div class="who"><div class="av">J</div><div><strong>Jaqueline</strong><br><span>Jackie Brows &amp; Beyond</span></div></div></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-michelle.jpg" src="depoimento-michelle.mp4"></video><div class="who"><div class="av">M</div><div><strong>Michelle</strong><br><span>Cliente J2C</span></div></div></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-michelle-consultoria.jpg" src="depoimento-michelle-consultoria.mp4"></video><div class="who"><div class="av">M</div><div><strong>Michelle</strong><br><span>Consultoria estratégica</span></div></div></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-alexandre.jpg" src="depoimento-alexandre.mp4"></video><div class="who"><div class="av">A</div><div><strong>Alexandre</strong><br><span>Cliente J2C</span></div></div></div>
+      <div class="tcard"><video controls playsinline preload="none" poster="poster-carla.jpg" src="depoimento-carla.mp4"></video><div class="who"><div class="av">C</div><div><strong>Carla</strong><br><span>Cliente J2C</span></div></div></div>
     </div>
   </div>
 </section>
