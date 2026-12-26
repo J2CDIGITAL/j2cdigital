@@ -89,7 +89,7 @@ function etapaDica(e, ctx) {
     dia: 'Falta escolher o DIA. Os dias livres aparecem em botões logo abaixo da sua resposta. Termine convidando a escolher um deles.',
     hora: 'Falta escolher o HORÁRIO. Os horários livres aparecem em botões logo abaixo da sua resposta. Termine convidando a escolher um deles.',
     nome: 'Falta o NOME. Motivo: identificar a reserva e o Joelce já chamar a pessoa pelo nome. Termine pedindo o nome, e só isso.',
-    whatsapp: 'Falta o WHATSAPP. Motivo: é por ele que o Joelce envia o link da videochamada, e a equipe dá o suporte e tira dúvidas; sem o número, não há como enviar o link. Não prometa nada além disso sobre o uso do contato. Se perguntarem se é preciso, comece por "Sim". Se ela não quiser informar, respeite e ofereça chamar a J2C em https://wa.me/558588990463 para combinar por lá. Termine pedindo o número com DDD, com palavras diferentes das que já usou.',
+    whatsapp: 'Falta o WHATSAPP. Motivo: é por ele que o Joelce envia o link da videochamada, e a equipe dá o suporte e tira dúvidas; sem o número, não há como enviar o link. Diga isso com segurança e simpatia, e siga para o pedido do número. Não acrescente outros usos nem comente o que você pode ou não prometer ou garantir. Se perguntarem se é preciso, comece por "Sim". Se ela não quiser informar, respeite e ofereça chamar a J2C em https://wa.me/558588990463 para combinar por lá. Termine pedindo o número com DDD, com palavras diferentes das que já usou.',
     confirmacao: 'Falta CONFIRMAR o número de WhatsApp que ela informou. Os botões para confirmar ou corrigir aparecem logo abaixo da sua resposta. Termine convidando a confirmar.',
   }[e];
   return fim ? comum + fim : '';
