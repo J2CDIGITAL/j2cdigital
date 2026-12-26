@@ -1,12 +1,25 @@
 // POST /api/agendar { dia, hora, nome, whatsapp } -> cria o evento na agenda do Joelce.
 const crypto = require('crypto');
 const g = require('./_google');
+const origemPermitida = require('./_origem');
+
+// No máximo 10 tentativas de agendamento a cada 10 minutos por endereço de internet.
+const tentativas = new Map();
+function excedeu(ip) {
+  const agora = Date.now(), l = (tentativas.get(ip) || []).filter((t) => agora - t < 600000);
+  l.push(agora); tentativas.set(ip, l);
+  if (tentativas.size > 500) tentativas.clear();
+  return l.length > 10;
+}
 
 const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ erro: 'metodo' });
+  // Outro site não agenda por aqui. Sem origem = pedido do servidor do IA CHAT J2C (Direct do Instagram).
+  if (req.headers.origin && !origemPermitida(req)) return res.status(403).json({ erro: 'origem' });
+  if (excedeu(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x')) return res.status(429).json({ erro: 'limite' });
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
     if (b.site) return res.status(200).json({ ok: true }); // campo-armadilha para robôs

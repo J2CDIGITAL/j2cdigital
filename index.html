@@ -45,9 +45,15 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .top img{height:48px;width:auto}
 .nav{display:flex;gap:22px;font-size:14px;font-weight:600;color:#d8d8de}
 .nav a:hover{color:var(--gold2)}
-.top .btn{padding:10px 18px;font-size:14px}
+.top .btn{padding:10px 18px;font-size:14px;white-space:nowrap}
+.top .btn{line-height:1.2}
+.top img{flex:none;max-width:none}
+.nav a{white-space:nowrap}
+.nav .cli-m{display:none}
+@media (max-width:1240px){.nav{gap:13px;font-size:13px}.top .btn{padding:9px 13px;font-size:13px}.top .wrap{gap:11px}}
 .menu{display:none;background:none;border:1px solid var(--line);color:#fff;padding:8px 14px;border-radius:10px;font:inherit;font-weight:600}
-@media (max-width:920px){.nav{display:none}.nav.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--ink);padding:16px 20px;border-bottom:1px solid var(--line)}.menu{display:block}.top .btn{display:none}}
+@media (max-width:1080px){.nav{display:none}.nav.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--ink);padding:16px 20px;border-bottom:1px solid var(--line)}.menu{display:block}.top .cli{display:none}.top .primary{margin-left:auto}.nav.open{gap:18px;font-size:15px}.nav .cli-m{display:block;order:-1;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:16px}}
+@media (max-width:920px){.top .btn{display:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -60,7 +66,9 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       <a href="#sistemas">Sistemas e apps</a>
       <a href="#resultados">Resultados</a>
       <a href="#contato">Contato</a>
+      <a href="/cliente" class="cli-m">Área do cliente</a>
     </nav>
+    <a href="/cliente" class="btn ghost cli" title="Entrar no sistema IA CHAT J2C">Área do cliente</a>
     <button type="button" class="btn primary" data-chat="agendar">Agendar videochamada</button>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>

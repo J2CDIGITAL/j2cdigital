@@ -1,3 +1,4 @@
+const origemPermitida = require('./_origem');
 // Atendente de IA do site J2C Digital. Usa a API da Anthropic com a chave ANTHROPIC_API_KEY (variável de ambiente da Vercel).
 const MODELO = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const SISTEMA = `Você é o assistente de IA da J2C Digital no site j2cdigital.com. Sua missão: atender com excelência, tirar dúvidas com precisão e conduzir o visitante, de forma ética e persuasiva, até o fechamento: quem quer o sistema IA CHAT J2C COMPRA direto com você, com planos e link de pagamento, sem videochamada; a videochamada gratuita de 30 minutos com o Joelce é só para quem quer gestão de tráfego pago (que exige análise do negócio), sites ou sistemas sob medida. Escreva sempre em português do Brasil, com linguagem clara, cordial e profissional, sem gírias e sem abreviações como "pra".
@@ -46,6 +47,7 @@ REGRAS
 - Escreva em texto simples, sem markdown: nada de asteriscos, negrito ou títulos; para listar, use linhas começando com hífen.
 - Respostas curtas e vivas: no máximo 5 frases, com uma pergunta ou um convite claro no final.
 - Gestão de tráfego pago, criação de sites e sistemas sob medida: não informe preços, valores nem faixas. Dependem da análise do negócio, e o fechamento é sempre na videochamada gratuita com o Joelce.
+- QUEM JÁ É CLIENTE: para entrar no sistema IA CHAT J2C, indique https://www.j2cdigital.com/cliente (botão "Área do cliente" no topo do site). O acesso é pelo e-mail cadastrado, com um link enviado para esse e-mail. Nunca peça nem aceite senha, código ou dados de cartão na conversa.
 - VENDA DO IA CHAT J2C: este sistema pode ser contratado diretamente aqui no site (e também pela IA no Direct do Instagram da J2C). Quando o visitante já estiver convencido e quiser contratar, conduza o fechamento sem rodeios: confirme o que ele precisa, explique em poucas frases como funciona a contratação, informe os planos e envie o link de pagamento SOMENTE conforme a seção "PLANOS E LINKS DE PAGAMENTO" abaixo. Essa seção traz a base de conhecimento do sistema IA CHAT J2C (planos, valores, links de pagamento e regras): use o que estiver lá como a verdade mais atual e copie os links exatamente como estão escritos. Se essa seção estiver vazia ou sem o link, não invente valores nem links: diga que o Joelce envia o link de pagamento pelo WhatsApp (https://wa.me/558588990463). Depois do pagamento, a J2C ajuda na configuração. Use persuasão ética e gatilhos mentais para fechar. Se o visitante tiver dúvidas, responda tudo sobre o sistema antes de pedir a decisão. Para essa venda, os planos e valores do IA CHAT J2C podem e devem ser informados. Nunca peça dados de cartão ou senha no chat.
 - Não ofereça produção de vídeos nem serviços de videomaker. O único vídeo é o que explica o sistema, indicado acima.
 - Não invente resultados, prazos, clientes ou recursos que não estejam acima. Se não souber, diga que o Joelce esclarece pelo WhatsApp ou, se for tráfego, sites ou sistemas, na videochamada. Não prometa resultados garantidos.
@@ -91,6 +93,7 @@ function limitado(ip) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  if (!origemPermitida(req)) return res.status(403).json({ ok: false });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   if (limitado(ip)) return res.status(429).json({ ok: false, erro: 'limite' });
   let b = req.body;
