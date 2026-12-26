@@ -78,10 +78,10 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .hero{position:relative;padding:36px 0 56px;background:radial-gradient(900px 420px at 80% -10%,rgba(212,175,55,.22),transparent 60%),radial-gradient(700px 380px at -10% 30%,rgba(212,175,55,.10),transparent 60%),var(--ink)}
 .hero h1{font-size:clamp(32px,4.4vw,54px);font-weight:800;max-width:none}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#fff;font-weight:600;max-width:none;margin:16px 0 10px}
-.hl{list-style:none;display:grid;gap:6px;margin-bottom:14px}
-.hl li{font-size:15.5px;color:#cfcfd6;padding-left:22px;position:relative}
-.hl li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.hl b{color:var(--gold2)}
+.hl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:20px 0 22px}
+.hl li{font-size:16.5px;line-height:1.5;color:#dcdce2;padding-left:18px;border-left:3px solid var(--gold)}
+.hl b{display:block;color:var(--gold2);font-size:clamp(21px,1.9vw,26px);line-height:1.25;font-weight:800;margin-bottom:4px}
+@media (max-width:760px){.hl{grid-template-columns:1fr;gap:16px}}
 .lead2{font-size:16px;color:#e8e8ee;margin-bottom:18px;padding:10px 16px;border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 12px 12px 0}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hgrid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
@@ -107,10 +107,10 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     <h1>Mais clientes chamando. <span class="gold">Mais vendas fechando.</span></h1>
     <p class="lead">A J2C transforma estratégia em crescimento para o seu negócio:</p>
     <ul class="hl">
-      <li><b>Atração de clientes:</b> estratégias de tráfego pago para gerar oportunidades comerciais.</li>
-      <li><b>Inteligência Artificial:</b> automação de atendimento, agendamentos e processos de vendas.</li>
-      <li><b>Sites e plataformas digitais:</b> criação de sites profissionais e páginas que convertem, com uso de IA.</li>
-      <li><b>Sistemas de gestão:</b> desenvolvimento de soluções personalizadas para otimizar a operação da sua empresa, com uso de IA.</li>
+      <li><b>Atração de clientes</b>Estratégias de tráfego pago para gerar oportunidades comerciais.</li>
+      <li><b>Inteligência Artificial</b>Automação de atendimento, agendamentos e processos de vendas.</li>
+      <li><b>Sites e plataformas digitais</b>Criação de sites profissionais e páginas que convertem, com uso de IA.</li>
+      <li><b>Sistemas de gestão</b>Desenvolvimento de soluções personalizadas para otimizar a operação da sua empresa, com uso de IA.</li>
     </ul>
     <p class="lead2">Você pode contratar todas essas soluções de forma integrada ou escolher apenas aquelas que fazem sentido para o momento do seu negócio.</p>
     <div class="cta">
