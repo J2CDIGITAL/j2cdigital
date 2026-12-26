@@ -542,7 +542,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function setChips(list,fn){chips.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){(fn||send)(c)});chips.appendChild(b)})}
   var MAIN=['Quero contratar o IA CHAT J2C','Como funciona a IA?','Tráfego pago','Sites e sistemas','Quero agendar uma videochamada'];
   var R=[
-    [/pre[cç]o|valor|quanto|plano|invest|custa/,'Os valores dependem da análise do seu negócio. Por isso fazemos primeiro uma videochamada gratuita, sem compromisso. Posso agendar agora?'],
+    [/pre[cç]o|valor|quanto|plano|invest|custa/,'O IA CHAT J2C pode ser contratado agora mesmo: os planos e valores estão em https://ia-chat-j2c.vercel.app/contratar. Já tráfego pago, sites e sistemas sob medida dependem da análise do seu negócio, feita em uma videochamada gratuita. Qual deles você procura?'],
     [/como funciona|atendimento|direct|instagram|whatsapp|chat|\bia\b/,'Eu respondo as mensagens e comentários do seu Instagram ou site 24 horas por dia: converso, tiro dúvidas, envio link de pagamento, agendo e chamo você quando for preciso. Quer ver isso funcionando no seu negócio?'],
     [/tr[aá]fego|an[uú]ncio|meta|google|campanha|vender/,'Cuidamos das suas campanhas no Instagram, Facebook e Google, com otimização toda semana e relatório claro. Qual é o seu negócio?'],
     [/site|p[aá]gina|loja|landing/,'Criamos páginas de venda, sites institucionais e lojas virtuais, já com pixel de anúncios e atendimento com IA. Você já tem um site hoje?'],
@@ -558,59 +558,86 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function typing(fn){var tp=document.createElement('div');tp.className='b bot';tp.textContent='Digitando...';cm.appendChild(tp);cm.scrollTop=cm.scrollHeight;setTimeout(function(){tp.remove();fn()},650)}
   function fail(){chips.innerHTML='';st.mode='';add('Não consegui acessar a agenda agora. Pode me chamar no WhatsApp que o Joelce confirma o horário com você: <a href="'+WA+'" target="_blank" rel="noopener">falar no WhatsApp</a>','bot',true)}
   var AG=[],HIST=[];
+  var RES={dia:'Os dias livres estão nos botões abaixo. Qual deles é melhor para você?',hora:'Estes são os horários livres nesse dia. Qual você prefere?',nome:'O nome serve para identificar a sua reserva. Como você se chama?',whatsapp:'É pelo WhatsApp que o Joelce envia o link e a equipe acompanha você. Se preferir, chame a J2C em '+WA+'. Qual é o seu número com DDD?',confirmacao:'Para concluir a reserva, falta só confirmar se o número está correto.'};
   function agendar(){
     st.mode='dia';chips.innerHTML='';
     typing(function(){
       var go=function(list){
         AG=list;
         if(!list.length){add('No momento não encontrei horários livres nos próximos dias. Pode me chamar no WhatsApp: <a href="'+WA+'" target="_blank" rel="noopener">falar no WhatsApp</a>','bot',true);st.mode='';return}
-        add('Vamos agendar a sua videochamada gratuita de 30 minutos. Atendemos de segunda a sábado, das 18h às 21h. Qual dia fica melhor para você?','bot');
-        setChips(list.map(function(d){return d.label}),function(c){
-          var d=list.filter(function(x){return x.label===c})[0];add(c,'me');st.day=d;st.mode='hora';chips.innerHTML='';
-          typing(function(){add('Perfeito. E qual horário?','bot');setChips(d.slots,function(h){add(h,'me');st.time=h;st.mode='nome';chips.innerHTML='';typing(function(){add('Qual é o seu nome?','bot');ci.focus()})})})})
+        add('Ótima decisão! A videochamada é gratuita, dura 30 minutos e serve para o Joelce analisar o seu negócio e mostrar por onde começar. Atendemos de segunda a sábado, das 18h às 21h. Qual dia fica melhor para você?','bot');
+        botoes()
       };
       if(!LIVE){go(demoDias());return}
       fetch('/api/horarios').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){go(j.dias||[])}).catch(fail)
     })
   }
+  // Botões de cada etapa: voltam a aparecer depois que a IA responde uma dúvida no meio do agendamento.
+  function botoes(){
+    if(st.mode==='dia')setChips(AG.map(function(d){return d.label}),function(c){add(c,'me');escolherDia(AG.filter(function(x){return x.label===c})[0])});
+    else if(st.mode==='hora')setChips(st.day.slots.concat('Escolher outro dia'),function(h){add(h,'me');if(h.charAt(0)==='E'){agendar();return}escolherHora(h)});
+    else if(st.mode==='conf')setChips(['Sim, está correto','Corrigir número'],function(c){add(c,'me');c.charAt(0)==='S'?confirmar():corrigir()});
+    else if(st.mode)chips.innerHTML='';
+  }
+  function escolherDia(d){st.day=d;st.mode='hora';chips.innerHTML='';typing(function(){add('Perfeito, '+d.label+'. Qual destes horários combina melhor com a sua rotina?','bot');botoes()})}
+  function escolherHora(h){st.time=h;st.mode='nome';chips.innerHTML='';typing(function(){add('Combinado, às '+h+'. Qual é o seu nome? Assim a reserva fica identificada e o Joelce já chama você pelo nome.','bot');ci.focus()})}
+  function corrigir(){st.mode='tel';chips.innerHTML='';typing(function(){add('Sem problema. Digite novamente o seu WhatsApp com DDD.','bot');ci.focus()})}
+  function pedirConf(z){st.tel=z;st.mode='conf';chips.innerHTML='';typing(function(){add('Confirme o seu WhatsApp: '+z.fmt+'. Está correto?','bot');botoes()})}
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function acharDia(t){var n=norm(t),m=n.match(/\b(\d{1,2})\/(\d{1,2})\b/),k=m?('0'+m[1]).slice(-2)+'/'+('0'+m[2]).slice(-2):null;
+    if(/\?|nao |outr/.test(n))return null;
+    return AG.filter(function(d){return k?d.label.indexOf(k)>=0:n.indexOf(norm(d.label).split(/[-,]/)[0])>=0})[0]||null}
+  function acharHora(t){var n=norm(t);if(/\?|nao |outr/.test(n))return null;
+    var m=n.match(/\b(\d{1,2})(?:\s*(?::|h|horas?)\s*(\d{2})?)?\b/);if(!m)return null;var h=+m[1];if(h>=6&&h<=9)h+=12;
+    var k=('0'+h).slice(-2)+':'+(m[2]||(/e meia/.test(n)?'30':'00'));return st.day.slots.indexOf(k)>=0?k:null}
+  function acharNome(t){
+    var v=t.trim().replace(/^(oi|ol[aá]|bom dia|boa tarde|boa noite)[,!. ]+/i,'').replace(/^((o )?meu nome [eé]|me chamo|pode me chamar de|aqui [eé]|eu sou|sou|[eé])\s+((o|a)\s+)?/i,'').replace(/[!.,;]+$/,'').trim();
+    if(!v||/[?\d@]/.test(v)||v.split(/\s+/).length>6)return null;
+    if(/^(n[aã]o|sim|ok|por ?qu|pra|para|quero|queria|depois|agora|preciso|como|qual|quando|quanto|tenho|posso|precisa|prefiro|obrigad[oa]|isso|e se|mas)(\s|$|,)/i.test(v))return null;
+    return v.slice(0,60)}
   function confirmar(){
     st.mode='';chips.innerHTML='';
     var fin=function(ok){typing(function(){add(ok,'bot');setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})})};
     var msg='Pronto, '+st.name+'! Sua videochamada está agendada para '+st.day.label+', às '+st.time+'. O Joelce vai enviar o link da videochamada para o seu WhatsApp '+st.tel.fmt+' antes do horário. Até lá!';
     if(!LIVE){fin(msg);return}
     typing(function(){
-      fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dia:st.day.date,hora:st.time,nome:st.name,whatsapp:st.tel.raw,site:''})})
+      fetch('/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dia:st.day.date,hora:st.time,nome:st.full||st.name,whatsapp:st.tel.raw,site:''})})
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
       .then(function(o){if(o.j.ok){add(msg,'bot');setChips(['Tenho outra dúvida'],function(c){add(c,'me');chips.innerHTML='';typing(function(){add('Claro! Qual dúvida posso tirar?','bot');setChips(MAIN)})})}
         else if(o.s===409){add('Esse horário acabou de ser ocupado por outra pessoa. Vamos escolher outro?','bot');agendar()}
         else fail()}).catch(fail)})
   }
+  // Trata a resposta da etapa. Devolve o nome da etapa quando a pessoa perguntou ou questionou algo: aí quem responde é a IA.
   function flow(t){
-    if(st.mode==='nome'){st.name=t.trim().split(/\s+/)[0].slice(0,40);st.mode='tel';typing(function(){add('Prazer, '+st.name+'! Qual é o seu WhatsApp com DDD? O Joelce vai enviar por lá o link da videochamada, então confira o número com atenção.','bot')});return true}
-    if(st.mode==='tel'){var z=zap(t);
-      if(!z){typing(function(){add('Esse número não parece um WhatsApp válido. Digite com DDD e 9 dígitos, por exemplo 85 98888-7777.','bot')});return true}
-      st.tel=z;st.mode='conf';typing(function(){add('Confirme o seu WhatsApp: '+z.fmt+'. Está correto?','bot');setChips(['Sim, está correto','Corrigir número'],function(c){add(c,'me');chips.innerHTML='';if(c.charAt(0)==='S'){confirmar()}else{st.mode='tel';typing(function(){add('Sem problema. Digite novamente o seu WhatsApp com DDD.','bot')})}})});return true}
-    if(st.mode==='conf'){return true}
-    return false
+    if(st.mode==='dia'){var d=acharDia(t);if(d){escolherDia(d);return ''}return 'dia'}
+    if(st.mode==='hora'){var h=acharHora(t);if(h){escolherHora(h);return ''}return 'hora'}
+    if(st.mode==='nome'){var n=acharNome(t);if(!n)return 'nome';
+      st.full=n;st.name=n.split(/\s+/)[0].slice(0,40);st.mode='tel';typing(function(){add('Prazer, '+st.name+'! Qual é o seu WhatsApp com DDD? Preciso dele porque é por lá que o Joelce envia o link da videochamada e a equipe acompanha você.','bot')});return ''}
+    if(st.mode==='tel'){var z=zap(t);if(z){pedirConf(z);return ''}
+      if(/[A-Za-zÀ-ú]/.test(t)&&String(t).replace(/\D/g,'').length<8)return 'whatsapp';
+      typing(function(){add('Quase lá! Faltou algum número. Digite o WhatsApp com DDD e os 9 dígitos, por exemplo 85 98888-7777.','bot')});return ''}
+    if(st.mode==='conf'){var c=norm(t).trim(),z2=zap(t);if(z2){pedirConf(z2);return ''}
+      if(/^(s|sim|isso|correto|certo|ok|confirmo|confirmado|esta (certo|correto)|pode|perfeito|exato)\b/.test(c)&&!/\?/.test(c)){confirmar();return ''}
+      if(/corrig|errad|incorret|^nao[.! ]*$/.test(c)){corrigir();return ''}
+      return 'confirmacao'}
+    return null
   }
   function reply(t){var s=t.toLowerCase();for(var i=0;i<R.length;i++){if(R[i][0].test(s))return R[i][1]}return 'Entendi! Você quer vender mais, atender melhor, ter um site ou organizar a empresa com um sistema? Se preferir, posso agendar uma videochamada gratuita.'}
   function linkar(t){var e=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');e=e.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40)+(u.length>48?'…':'')+'</a>'});return e.replace(/\n/g,'<br>')}
   function send(t){
     t=(t||'').trim();if(!t)return;add(t,'me');ci.value='';chips.innerHTML='';
-    var etapa='';
-    if(st.mode==='tel'&&!zap(t)&&/[A-Za-zÀ-ú]/.test(t))etapa='whatsapp';
-    else if(st.mode==='nome'&&(/\?/.test(t)||t.split(/\s+/).length>4))etapa='nome';
-    if(!etapa&&flow(t))return;
-    if(!etapa&&/agendar|videochamada|v[ií]deo chamada|reuni[aã]o|marcar|sess[aã]o|falar com (o )?joelce/i.test(t)){agendar();return}
+    var etapa=flow(t);if(etapa==='')return;etapa=etapa||'';
+    // Só abre a agenda direto quando o pedido é claramente esse; o resto a IA interpreta.
+    if(!etapa&&/^(sim,? )?(eu )?(quero|queria|gostaria de|pode|vamos|desejo)?\s*(agendar|marcar)(\s+(a|uma|minha))?(\s+(v[ií]deo ?chamada|reuni[aã]o|conversa|hor[aá]rio))?( gratuita)?( com o joelce)?[.! ]*$/i.test(t)){agendar();return}
     HIST.push({role:'user',content:t});
-    var chipsPadrao=['Quero agendar uma videochamada','Quanto custa?','Como funciona a IA?'];
+    var chipsPadrao=['Quero contratar o IA CHAT J2C','Como funciona a IA?','Quero agendar uma videochamada'];
     var tp=document.createElement('div');tp.className='b bot';tp.textContent='Digitando...';cm.appendChild(tp);cm.scrollTop=cm.scrollHeight;
-    var fim=function(txt,ag){tp.remove();HIST.push({role:'assistant',content:txt});add(linkar(txt),'bot',true);if(etapa){return}if(ag){setTimeout(agendar,500)}else{setChips(chipsPadrao)}};
-    if(!LIVE){setTimeout(function(){fim(etapa==='whatsapp'?'O Joelce envia o link da videochamada pelo WhatsApp e a equipe acompanha você por lá. Qual é o seu número com DDD?':etapa==='nome'?'Claro! Para eu reservar o seu horário, qual é o seu nome?':reply(t),false)},650);return}
+    var fim=function(txt,ag,sair){tp.remove();HIST.push({role:'assistant',content:txt});add(linkar(txt),'bot',true);if(etapa&&!sair){botoes();return}if(etapa){st.mode=''}if(ag){setTimeout(agendar,500)}else{setChips(chipsPadrao)}};
+    if(!LIVE){setTimeout(function(){fim(etapa?RES[etapa]:reply(t),false)},650);return}
     var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:HIST.slice(-12),etapa:etapa}),signal:ctl.signal})
-      .then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(j&&j.ok&&j.texto){fim(j.texto,!!j.agendar)}else{fim(etapa?'Qual é o seu '+(etapa==='whatsapp'?'WhatsApp com DDD':'nome')+'? É por lá que o Joelce envia o link e a equipe acompanha você.':reply(t),false)}})
-      .catch(function(){clearTimeout(to);fim(etapa?'Qual é o seu '+(etapa==='whatsapp'?'WhatsApp com DDD':'nome')+'? É por lá que o Joelce envia o link e a equipe acompanha você.':reply(t),false)})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:HIST.slice(-12),etapa:etapa,ctx:{dia:st.day?st.day.label:'',hora:st.time}}),signal:ctl.signal})
+      .then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(j&&j.ok&&j.texto){fim(j.texto,!!j.agendar,!!j.sair)}else{fim(etapa?RES[etapa]:reply(t),false)}})
+      .catch(function(){clearTimeout(to);fim(etapa?RES[etapa]:reply(t),false)})
   }
   function open(mode){cw.classList.add('on');fab.setAttribute('aria-expanded','true');
     if(!started){started=true;add(GREET,'bot');setChips(MAIN)}

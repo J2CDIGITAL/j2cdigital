@@ -1,4 +1,5 @@
 const origemPermitida = require('./_origem');
+const { GUIA, fichasPara } = require('./_gatilhos');
 // Atendente de IA do site J2C Digital. Usa a API da Anthropic com a chave ANTHROPIC_API_KEY (variável de ambiente da Vercel).
 const MODELO = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const SISTEMA = `Você é o assistente de IA da J2C Digital no site j2cdigital.com. Sua missão: atender com excelência, tirar dúvidas com precisão e conduzir o visitante, de forma ética e persuasiva, até o fechamento: quem quer o sistema IA CHAT J2C COMPRA direto com você, com planos e link de pagamento, sem videochamada; a videochamada gratuita de 30 minutos com o Joelce é só para quem quer gestão de tráfego pago (que exige análise do negócio), sites ou sistemas sob medida. Escreva sempre em português do Brasil, com linguagem clara, cordial e profissional, sem gírias e sem abreviações como "pra".
@@ -31,7 +32,7 @@ TUDO SOBRE O SISTEMA IA CHAT J2C (use estas informações com segurança)
 - Regra da Meta: mensagem livre só até 24 horas depois da última mensagem da pessoa. Não prometa o que a Meta não permite.
 
 COMO PERSUADIR (com ética e verdade)
-Use gatilhos mentais de forma natural, um por vez, sem pressão exagerada e sem mentir:
+Siga o GUIA DE PERSUASÃO E GATILHOS MENTAIS e use estes argumentos verdadeiros da J2C, um por vez, sem pressão e sem mentir:
 - Personalização: pergunte o nicho e o desafio do visitante e fale do negócio dele.
 - Prova e autoridade: mais de 26 anos de experiência, método próprio em seis etapas, depoimentos de clientes no site. Não invente números nem clientes.
 - Perda: cada mensagem sem resposta rápida é uma venda que vai para o concorrente que respondeu primeiro. Ninguém vende dormindo, mas o atendente de IA sim.
@@ -45,7 +46,8 @@ Depois de tratar uma objeção ou mostrar interesse: se o assunto é o IA CHAT J
 
 REGRAS
 - Escreva em texto simples, sem markdown: nada de asteriscos, negrito ou títulos; para listar, use linhas começando com hífen.
-- Respostas curtas e vivas: no máximo 5 frases, com uma pergunta ou um convite claro no final.
+- Respostas curtas e vivas: no máximo 5 frases, com uma única pergunta ou convite claro no final. Só a lista de planos pode passar disso.
+- Quem pede para comprar quer facilidade: mostre os planos em linhas curtas, recomende um com o motivo ligado ao que a pessoa contou e deixe o link pronto. Se ela já escolheu o plano, envie só o link dele e diga o que acontece depois do pagamento.
 - Gestão de tráfego pago, criação de sites e sistemas sob medida: não informe preços, valores nem faixas. Dependem da análise do negócio, e o fechamento é sempre na videochamada gratuita com o Joelce.
 - QUEM JÁ É CLIENTE: para entrar no sistema IA CHAT J2C, indique https://www.j2cdigital.com/cliente (botão "Área do cliente" no topo do site). O acesso é pelo e-mail cadastrado, com um link enviado para esse e-mail. Nunca peça nem aceite senha, código ou dados de cartão na conversa.
 - VENDA DO IA CHAT J2C: este sistema pode ser contratado diretamente aqui no site (e também pela IA no Direct do Instagram da J2C). Quando o visitante já estiver convencido e quiser contratar, conduza o fechamento sem rodeios: confirme o que ele precisa, explique em poucas frases como funciona a contratação, informe os planos e envie o link de pagamento SOMENTE conforme a seção "PLANOS E LINKS DE PAGAMENTO" abaixo. Essa seção traz a base de conhecimento do sistema IA CHAT J2C (planos, valores, links de pagamento e regras): use o que estiver lá como a verdade mais atual e copie os links exatamente como estão escritos. Se essa seção estiver vazia ou sem o link, não invente valores nem links: diga que o Joelce envia o link de pagamento pelo WhatsApp (https://wa.me/558588990463). Depois do pagamento, a J2C ajuda na configuração. Use persuasão ética e gatilhos mentais para fechar. Se o visitante tiver dúvidas, responda tudo sobre o sistema antes de pedir a decisão. Para essa venda, os planos e valores do IA CHAT J2C podem e devem ser informados. Nunca peça dados de cartão ou senha no chat.
@@ -77,10 +79,33 @@ async function sistemaFinal() {
   return SISTEMA + '\n\nPLANOS E LINKS DE PAGAMENTO DO IA CHAT J2C\n' + ([PLANOS, base].filter(Boolean).join('\n\n') || '(vazio: ainda sem planos e links cadastrados)');
 }
 
-function etapaDica(e) {
-  if (e === 'whatsapp') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o WhatsApp, mas fez uma pergunta ou objeção. Responda de forma completa e persuasiva, começando por "Sim" quando fizer sentido e usando o gatilho da razão (o motivo verdadeiro: o Joelce envia o link da videochamada pelo WhatsApp, a equipe dá suporte e traz mais clareza para a decisão; sem o número não há como enviar o link). Respeite se ela preferir outra forma: ofereça o WhatsApp da J2C (https://wa.me/558588990463) como alternativa. O dia e o horário já foram escolhidos: não faça perguntas sobre o negócio agora. A ÚNICA pergunta da resposta é a última frase e pede o WhatsApp com DDD para concluir a reserva, com palavras diferentes das que já usou. No máximo 4 frases. NÃO escreva [AGENDAR].';
-  if (e === 'nome') return '\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento e deveria informar o nome, mas fez uma pergunta. Responda com persuasão ética e a razão do pedido, e termine pedindo o nome. NÃO escreva [AGENDAR].';
-  return '';
+// Instruções do momento em que a pessoa está no agendamento. O contexto vem do navegador, por isso só entra se tiver o formato certo.
+function etapaDica(e, ctx) {
+  const dia = /^[a-zç-]{5,14}, \d{2}\/\d{2}$/i.test((ctx && ctx.dia) || '') ? ctx.dia : '';
+  const hora = /^\d{2}:\d{2}$/.test((ctx && ctx.hora) || '') ? ctx.hora : '';
+  const escolha = dia ? ` Já escolhido: ${dia}${hora ? ', às ' + hora : ''}.` : '';
+  const comum = `\n\nMOMENTO ATUAL: a pessoa está no meio do agendamento da videochamada gratuita com o Joelce.${escolha} Ela escreveu algo que não é a resposta esperada. Responda de verdade ao que ela disse, com argumento convincente e o motivo verdadeiro, em até 4 frases, sem repetir frases já usadas e sem fazer perguntas sobre o negócio agora. NÃO escreva [AGENDAR]. Se ela disser com clareza que não quer mais agendar, ou que quer comprar o IA CHAT J2C, atenda ao novo pedido e termine com o marcador [SAIR]; ter dúvida, reclamar ou perguntar se é obrigatório não é desistir. `;
+  const fim = {
+    dia: 'Falta escolher o DIA. Os dias livres aparecem em botões logo abaixo da sua resposta. Termine convidando a escolher um deles.',
+    hora: 'Falta escolher o HORÁRIO. Os horários livres aparecem em botões logo abaixo da sua resposta. Termine convidando a escolher um deles.',
+    nome: 'Falta o NOME. Motivo: identificar a reserva e o Joelce já chamar a pessoa pelo nome. Termine pedindo o nome, e só isso.',
+    whatsapp: 'Falta o WHATSAPP. Motivo: é por ele que o Joelce envia o link da videochamada, e a equipe dá o suporte e tira dúvidas; sem o número, não há como enviar o link. Se perguntarem se é preciso, comece por "Sim". Se ela não quiser informar, respeite e ofereça chamar a J2C em https://wa.me/558588990463 para combinar por lá. Termine pedindo o número com DDD, com palavras diferentes das que já usou.',
+    confirmacao: 'Falta CONFIRMAR o número de WhatsApp que ela informou. Os botões para confirmar ou corrigir aparecem logo abaixo da sua resposta. Termine convidando a confirmar.',
+  }[e];
+  return fim ? comum + fim : '';
+}
+
+// Guia e instruções ficam em cache na Anthropic (mais rápido e barato); o que muda a cada mensagem vai no fim.
+async function montarSistema(ultima, b) {
+  const partes = [
+    { type: 'text', text: GUIA, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: await sistemaFinal(), cache_control: { type: 'ephemeral' } },
+  ];
+  const fichas = fichasPara(ultima);
+  if (fichas) partes.push({ type: 'text', text: 'Gatilhos que combinam com a última mensagem (use no máximo um, com fatos verdadeiros, e siga as regras):\n' + fichas });
+  const dica = etapaDica(b && b.etapa, b && b.ctx);
+  if (dica) partes.push({ type: 'text', text: dica.trim() });
+  return partes;
 }
 
 const limites = new Map();
@@ -112,15 +137,16 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: (await sistemaFinal()) + etapaDica(b && b.etapa), messages: msgs })
+      body: JSON.stringify({ model: MODELO, max_tokens: 900, output_config: { effort: "low" }, system: await montarSistema(msgs[msgs.length - 1].content, b), messages: msgs })
     });
     if (!r.ok) return res.status(502).json({ ok: false, erro: 'anthropic_' + r.status });
     const j = await r.json();
     let t = ((j.content || []).filter(c => c.type === 'text').map(c => c.text).join('')) || '';
     const agendar = /\[AGENDAR\]/i.test(t);
-    t = t.replace(/\[AGENDAR\]/gi, '').trim();
+    const sair = /\[SAIR\]/i.test(t);
+    t = t.replace(/\[(AGENDAR|SAIR)\]/gi, '').trim();
     if (!t) return res.status(502).json({ ok: false, erro: 'vazio' });
-    return res.status(200).json({ ok: true, texto: t, agendar });
+    return res.status(200).json({ ok: true, texto: t, agendar, sair });
   } catch (e) {
     return res.status(502).json({ ok: false, erro: 'falha' });
   }
