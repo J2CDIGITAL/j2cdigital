@@ -15,7 +15,7 @@ ATENDER
 - Horário de atendimento e setores: a IA responde 24 horas; quem pede uma pessoa fora do horário fica sabendo quando a equipe volta, e a conversa já é marcada para o setor certo (por exemplo, Vendas ou Financeiro).
 
 VENDER
-- Funil de vendas visual: cada conversa vira um cartão que a IA avança conforme o interesse (Novo, Em conversa, Interessado, Negociação, Vendeu, Não vendeu). A equipe arrasta o cartão e registra o valor da venda.
+- Funil de vendas visual: um desenho de funil mostra quantas pessoas estão em cada nível (Novo, Em conversa, Interessado, Negociação, Vendeu), e a IA avança cada conversa conforme o interesse. Ao clicar em um nível, abre ao lado a lista de contatos, com as etiquetas automáticas e a data e hora da última mensagem. A equipe seleciona quem quiser e clica em "IA enviar mensagem": a IA escreve um texto diferente para cada pessoa, continuando a conversa rumo ao fechamento. Só recebe quem escreveu nas últimas 24 horas, pela regra da Meta. Há também a visão em quadro, para arrastar os cartões e registrar o valor da venda.
 - Por que não vendeu: toda segunda-feira, a IA lê as conversas interessadas que pararam e mostra os motivos, uma resposta sugerida, ideia de postagem, ajuste no anúncio e o que falta na base de conhecimento.
 - Vendas por anúncio: mostra quantos contatos, vendas e quanto dinheiro veio de cada anúncio identificado pela Meta.
 - Recuperação de leads: lembrete escrito para quem parou de responder, dentro da janela de 24 horas da Meta e só das 8h às 20h.
