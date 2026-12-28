@@ -323,7 +323,17 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .fn-zoom p{font-size:15px}
 .fn-zoom button{flex:none}
 @media (max-width:1000px){.fn-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.fn-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-28px;padding-right:28px;scrollbar-width:none}.fn-tabs button{flex:none}.fn-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px 12px;scroll-padding:28px}.fn{flex:none;width:82%;scroll-snap-align:start}}
+.fn-pos{display:none}
+@media (max-width:640px){
+.fn-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fn-tabs button{padding:12px 8px;line-height:1.25}
+.fn-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:4px 28px 8px;scroll-padding:28px;scrollbar-width:none}
+.fn-grid::-webkit-scrollbar{display:none}
+.fn{flex:none;width:84%;scroll-snap-align:start;border:2px solid var(--gold);border-radius:20px;padding:12px 12px 16px;background:#fffdf6;box-shadow:0 6px 18px rgba(168,130,31,.16)}
+.fn button{border-radius:12px}
+.fn h3,.fn p{margin-left:4px;margin-right:4px}
+.fn-pos{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14.5px;font-weight:700;color:#7d6117}
+}
 </style>
 <section class="sec white" id="funcoes">
   <div class="wrap">
@@ -367,14 +377,17 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Gráficos e relatórios"><img src="img/f/graficos.webp" width="800" height="600" alt="Tela do sistema: Gráficos e relatórios" loading="lazy"></button><h3>Gráficos e relatórios</h3><p>Acompanhe contatos, conversas e vendas, com relatório mensal em PDF.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: IA Suporte"><img src="img/f/suporte.webp" width="800" height="600" alt="Tela do sistema: IA Suporte" loading="lazy"></button><h3>IA Suporte</h3><p>Tire dúvidas sobre o sistema a qualquer hora, sem sair da tela.</p></article>
     </div>
+    <p class="fn-pos"><span id="fnPos">1 de 9</span><span>Deslize para o lado →</span></p>
     <div class="fn-foot"><button type="button" class="btn dark" data-chat="">Tirar dúvidas com a IA</button><p>Telas reais do sistema, com uma empresa e pessoas fictícias.</p></div>
   </div>
   <dialog class="fn-zoom" id="fnZoom" aria-label="Tela ampliada"><img src="" alt=""><div><p></p><button type="button" class="btn line">Fechar</button></div></dialog>
 </section>
 <script>
 (function(){
-  var s=document.getElementById('funcoes'),t=[].slice.call(s.querySelectorAll('[role=tab]')),d=document.getElementById('fnZoom');
-  function abrir(i,foco){t.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;var g=document.getElementById('fn-'+k);g.hidden=k!==i;if(k===i)g.scrollLeft=0});if(foco)t[i].focus()}
+  var s=document.getElementById('funcoes'),t=[].slice.call(s.querySelectorAll('[role=tab]')),d=document.getElementById('fnZoom'),pos=document.getElementById('fnPos');
+  function contar(){var g=s.querySelector('.fn-grid:not([hidden])'),c=g.children,n=c.length,w=n>1?c[1].offsetLeft-c[0].offsetLeft:0,i=w>0?Math.round(g.scrollLeft/w):0;if(g.scrollLeft>0&&g.scrollLeft+g.clientWidth>=g.scrollWidth-4)i=n-1;pos.textContent=(i+1)+' de '+n}
+  s.querySelectorAll('.fn-grid').forEach(function(g){g.addEventListener('scroll',contar,{passive:true})});
+  function abrir(i,foco){t.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;var g=document.getElementById('fn-'+k);g.hidden=k!==i;if(k===i)g.scrollLeft=0});contar();if(foco)t[i].focus()}
   t.forEach(function(b,i){b.tabIndex=i?-1:0;b.addEventListener('click',function(){abrir(i)});b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null){e.preventDefault();abrir((n+t.length)%t.length,true)}})});
   s.querySelectorAll('.fn button').forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img'),i=d.querySelector('img');i.src=m.src;i.alt=m.alt;d.querySelector('p').textContent=b.parentNode.querySelector('p').textContent;d.showModal()})});
   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()});
