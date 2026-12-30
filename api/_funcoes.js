@@ -41,6 +41,6 @@ COMEÇAR E ACOMPANHAR
 - Suporte: IA Suporte dentro do painel, em qualquer tela, e a equipe da J2C pelo WhatsApp.
 
 LIMITES (seja transparente)
-- Os planos mensal, semestral e anual incluem 1.000 respostas com IA por mês. Ao acabar, a IA para até o mês seguinte, a equipe responde e os fluxos continuam funcionando. Resumos, sugestões, análises e relatórios têm limites próprios e não gastam as respostas do plano.
+- O plano Básico (mensal, semestral ou anual) inclui 1.000 respostas com IA por mês. Ao acabar, a IA para até o mês seguinte, a equipe responde e os fluxos continuam funcionando. O plano Pro (mensal, semestral ou anual) tem respostas com IA sem limite, para o atendimento de uma empresa. Os dois têm as mesmas funções. Resumos, sugestões, análises e relatórios têm limites próprios e não gastam as respostas do plano.
 - Regra da Meta: mensagem livre só até 24 horas depois da última mensagem da pessoa. Não prometa o que a Meta não permite.
 - AINDA NÃO DISPONÍVEIS, não prometa nem dê prazo: a IA entender áudios recebidos (hoje a equipe ouve no painel), informar as vendas à Meta automaticamente e a IA marcar horários na agenda dos clientes.`;

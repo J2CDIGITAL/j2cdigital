@@ -668,12 +668,16 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       <div>
         <fieldset class="ct-card">
           <legend class="ct-passo"><i aria-hidden="true">1</i> Escolha o plano</legend>
+          <div class="ct-ops dois" style="margin-bottom:14px" role="radiogroup" aria-label="Quantidade de respostas com IA">
+            <label class="ct-op"><input type="radio" name="nivel" value="basico" checked><span><b>Básico</b><em style="font-style:normal">1.000 respostas com IA por mês</em></span></label>
+            <label class="ct-op"><input type="radio" name="nivel" value="pro"><span><b>Pro</b><em style="font-style:normal">Respostas com IA sem limite</em></span></label>
+          </div>
           <div class="ct-ops" id="ctPlanos">
             <label class="ct-op"><input type="radio" name="periodo" value="mensal"><span><b>Mensal</b><strong>R$ 100,00</strong><em style="font-style:normal">por mês</em></span></label>
             <label class="ct-op"><input type="radio" name="periodo" value="semestral"><span><b>Semestral</b><strong>R$ 500,00</strong><em style="font-style:normal">equivale a R$ 83,33 por mês</em></span></label>
             <label class="ct-op"><input type="radio" name="periodo" value="anual" checked><span><b>Anual</b><strong>R$ 900,00</strong><em style="font-style:normal">equivale a R$ 75,00 por mês</em></span></label>
           </div>
-          <p style="margin-top:14px;font-size:14.5px;color:#d9d3c2">Inclui 1.000 respostas com IA por mês.</p>
+          <p style="margin-top:14px;font-size:14.5px;color:#d9d3c2"><span id="ctInclui">Inclui 1.000 respostas com IA por mês.</span> Os dois planos têm as mesmas funções, com a IA incluída desde o Básico. Na ManyChat, por exemplo, a IA só vem a partir do plano Pro (conferido em dezembro de 2026).</p>
         </fieldset>
         <fieldset class="ct-card">
           <legend class="ct-passo"><i aria-hidden="true">2</i> Seus dados</legend>
@@ -713,7 +717,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
           <h4 id="ctNome">IA CHAT J2C, plano Anual</h4>
           <div class="p" id="ctPreco">R$ 900,00</div>
           <p id="ctMes">equivale a R$ 75,00 por mês</p>
-          <ul><li>Atendimento com IA 24 horas no Direct e nos comentários</li><li>Acesso por e-mail depois da confirmação do pagamento</li><li>7 dias para cancelar e receber tudo de volta</li></ul>
+          <ul><li id="ctQtd">1.000 respostas com IA por mês</li><li>Atendimento com IA 24 horas no Direct e nos comentários</li><li>Acesso por e-mail depois da confirmação do pagamento</li><li>7 dias para cancelar e receber tudo de volta</li></ul>
         </div>
         <ul class="ct-selos">
           <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><rect x="9" y="11" width="6" height="4.5" rx="1"/><path d="M10 11V9.6a2 2 0 0 1 4 0V11"/></svg><span><b>Compra segura</b>Pagamento por Pix ou cartão, com pedido registrado</span></li>
@@ -754,19 +758,24 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 <script>
 (function(){
   var f=document.getElementById('ctForm'),$=function(i){return document.getElementById(i)},auto=true,ocupado=false;
-  var P={mensal:{nome:'Mensal',preco:'R$ 100,00',porMes:'por mês',valor:100,cartao:'Renova sozinho todo mês. Você cancela quando quiser.'},
-    semestral:{nome:'Semestral',preco:'R$ 500,00',porMes:'equivale a R$ 83,33 por mês',valor:500,cartao:'Em até 6x. Os juros variam conforme o cartão e aparecem antes de você confirmar.'},
-    anual:{nome:'Anual',preco:'R$ 900,00',porMes:'equivale a R$ 75,00 por mês',valor:900,cartao:'Em até 12x. Os juros variam conforme o cartão e aparecem antes de você confirmar.'}};
+  var P={};
+  [['mensal','Mensal',1,100,180],['semestral','Semestral',6,500,950],['anual','Anual',12,900,1650]].forEach(function(d){['basico','pro'].forEach(function(n,i){
+    var v=d[3+i],br=function(x){return 'R$ '+x.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')};
+    P[(i?'pro-':'')+d[0]]={nivel:n,periodo:d[0],nome:d[1],titulo:(i?'Pro ':'Básico ')+d[0],preco:br(v),valor:v,porMes:d[2]===1?'por mês':'equivale a '+br(v/d[2])+' por mês',cartao:d[2]===1?'Renova sozinho todo mês. Você cancela quando quiser.':'Em até '+d[2]+'x. Os juros variam conforme o cartão e aparecem antes de você confirmar.'}})});
+  // Os três períodos mostram os valores do nível escolhido (Básico ou Pro).
+  function nivel(){var pro=campo('nivel').value==='pro';f.querySelectorAll('#ctPlanos input').forEach(function(i){i.value=(pro?'pro-':'')+i.value.replace('pro-','');var x=P[i.value],s=i.nextElementSibling;s.querySelector('strong').textContent=x.preco;s.querySelector('em').textContent=x.porMes});
+    $('ctQtd').textContent=pro?'Respostas com IA sem limite':'1.000 respostas com IA por mês';
+    $('ctInclui').textContent=pro?'A IA responde sem limite mensal de respostas, para uma empresa.':'Inclui 1.000 respostas com IA por mês.'}
   function campo(n){return f.elements[n]}
   function tela(){
-    var id=campo('periodo').value,p=P[id],cartao=campo('forma').value==='cartao';
-    $('ctNome').textContent='IA CHAT J2C, plano '+p.nome;$('ctPreco').textContent=p.preco;$('ctMes').textContent=p.porMes;
+    nivel();var p=P[campo('periodo').value],id=p.periodo,cartao=campo('forma').value==='cartao';
+    $('ctNome').textContent='IA CHAT J2C, plano '+p.titulo;$('ctPreco').textContent=p.preco;$('ctMes').textContent=p.porMes;
     $('ctPix').textContent=id==='mensal'?'Sem cartão e sem cobrança automática. Você paga um mês de cada vez.':'À vista, o menor valor. Acesso liberado logo depois do pagamento.';
     $('ctCartao').textContent=p.cartao;$('ctMp').hidden=!(auto&&cartao&&id==='mensal');
     if(!ocupado)$('ctBtn').textContent=!auto?'Continuar para o pagamento':cartao?'Pagar '+p.preco+' no cartão':'Pagar '+p.preco+' por Pix';
   }
   // Os valores vêm do sistema: mudou na tela de Preços, muda aqui.
-  function planos(l){(l||[]).forEach(function(x){if(!P[x.id])return;P[x.id]=x;var s=f.querySelector('input[value="'+x.id+'"]').nextElementSibling;s.querySelector('strong').textContent=x.preco;s.querySelector('em').textContent=x.porMes});tela()}
+  function planos(l){(l||[]).forEach(function(x){if(!P[x.id])return;P[x.id]=x});tela()}
   function atualizar(){fetch('/api/contratar').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){auto=!!j.auto;$('ctPag').hidden=!auto;
     if(!auto){$('ctSub').textContent='Preencha os seus dados e pague por Pix ou cartão. Assim que a J2C conferir o pagamento, você recebe o acesso por e-mail.';$('ctGar').textContent='Para pedir, basta uma mensagem para a J2C Digital pelo WhatsApp ou pelo e-mail contato@j2cdigital.com.'}
     planos(j.planos)}).catch(function(){})}
