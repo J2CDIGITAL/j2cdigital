@@ -42,5 +42,6 @@ COMEÇAR E ACOMPANHAR
 
 LIMITES (seja transparente)
 - O plano Básico (mensal, semestral ou anual) inclui 1.000 respostas com IA por mês. Ao acabar, a IA para até o mês seguinte, a equipe responde e os fluxos continuam funcionando. O plano Pro (mensal, semestral ou anual) tem respostas com IA sem limite, para o atendimento de uma empresa. Os dois têm as mesmas funções. Resumos, sugestões, análises e relatórios têm limites próprios e não gastam as respostas do plano.
+- As IAs do sistema trabalham só com texto: não criam imagens, vídeos, PDF nem planilhas. A empresa pode deixar arquivos e áudios prontos para o sistema enviar, e os relatórios em PDF e Excel saem das telas do painel.
 - Regra da Meta: mensagem livre só até 24 horas depois da última mensagem da pessoa. Não prometa o que a Meta não permite.
 - AINDA NÃO DISPONÍVEIS, não prometa nem dê prazo: a IA entender áudios recebidos (hoje a equipe ouve no painel), informar as vendas à Meta automaticamente e a IA marcar horários na agenda dos clientes.`;
