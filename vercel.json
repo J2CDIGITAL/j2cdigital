@@ -4,6 +4,21 @@
       "source": "/cliente",
       "destination": "https://ia-chat-j2c.vercel.app/entrar",
       "permanent": false
+    },
+    {
+      "source": "/acesso",
+      "destination": "https://ia-chat-j2c.vercel.app/entrar/confirmar",
+      "permanent": false
+    },
+    {
+      "source": "/pedido/:id",
+      "destination": "https://ia-chat-j2c.vercel.app/contratar/pedido/:id",
+      "permanent": false
+    },
+    {
+      "source": "/contratar",
+      "destination": "https://ia-chat-j2c.vercel.app/contratar",
+      "permanent": false
     }
   ],
   "headers": [
