@@ -8,7 +8,7 @@ ATENDER
 - Nunca repete mensagem: a mesma pessoa não recebe duas vezes o mesmo texto da IA.
 - Boas-vindas personalizada: na primeira conversa, a IA olha o perfil público profissional da pessoa e abre a conversa de acordo com o negócio dela.
 - Áudios com a voz do dono: a empresa grava áudios, e a IA envia o que combina com a conversa.
-- Comentários nos posts: todo comentário recebe mensagem no Direct e resposta pública, com ou sem palavra-chave. A IA lê o que a pessoa escreveu e deixa sem resposta só ofensa, palavrão e spam. Se a palavra combinar com um fluxo de comentário, o Direct leva o texto desse fluxo. A Meta permite uma única mensagem privada por comentário, em comentários de até 7 dias.
+- Comentários nos posts: todo comentário recebe mensagem no Direct e resposta pública, com ou sem palavra-chave. A IA lê o que a pessoa escreveu e deixa sem resposta só ofensa, palavrão e spam. Se a palavra combinar com um fluxo de comentário, o Direct leva o conteúdo desse fluxo, com palavras diferentes para cada pessoa. A Meta permite uma única mensagem privada por comentário, em comentários de até 7 dias.
 - Meus clientes: a empresa cadastra quem já é cliente, para a IA agradecer os elogios deles no Direct e em público, sem oferecer de novo o que já têm.
 - Fluxos de respostas automáticas: disparam por palavra-chave, comentário, primeira mensagem ou botão. Têm várias mensagens, botões de resposta rápida, botão para site, até 3 arquivos (PDF, vídeo, imagem ou documento), etiquetas, coleta de dados e passagem para a equipe.
 - Resposta padrão e menu de perguntas prontas no Direct, para ninguém ficar sem resposta.
