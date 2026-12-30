@@ -12,6 +12,9 @@ function excedeu(ip) {
   return l.length > 10;
 }
 
+// Serviço escolhido no site: só entram os nomes conhecidos.
+const ASSUNTOS = ['Gestão de Tráfego Pago', 'Criação de Sites', 'Sistemas de Gestão e Apps'];
+
 const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
 
 module.exports = async (req, res) => {
@@ -28,6 +31,7 @@ module.exports = async (req, res) => {
     const zap = String(b.whatsapp || '').replace(/\D/g, '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || !g.HORARIOS.includes(hora) || nome.length < 2) return res.status(400).json({ erro: 'dados' });
     if (zap.length !== 11 || !DDDS.has(zap.slice(0, 2)) || zap[2] !== '9') return res.status(400).json({ erro: 'whatsapp' });
+    const assunto = ASSUNTOS.includes(b.assunto) ? b.assunto : '';
     const ini = g.inicio(dia, hora);
     if (!(ini > Date.now() + g.ANTECEDENCIA_H * 3600e3) || ini > Date.now() + 30 * 86400e3) return res.status(400).json({ erro: 'data' });
     if (new Date(dia + 'T12:00:00Z').getUTCDay() === 0) return res.status(400).json({ erro: 'domingo' });
@@ -42,8 +46,8 @@ module.exports = async (req, res) => {
     await g.gcal(`/calendars/${g.CAL()}/events?conferenceDataVersion=1&sendUpdates=none`, token, {
       method: 'POST',
       body: JSON.stringify({
-        summary: `Videochamada J2C Digital: ${nome}`,
-        description: `Lead agendado pelo ${String(b.origem||'').replace(/[^A-Za-z ]/g,'').slice(0,20)==='Instagram'?'Instagram (IA do Direct)':'site'}.\nNome: ${nome}\nWhatsApp: ${fmt}\nAbrir conversa: https://wa.me/55${zap}\n\nEnviar o link da videochamada para o WhatsApp acima.`,
+        summary: `Videochamada J2C Digital: ${nome}${assunto ? ` (${assunto})` : ''}`,
+        description: `Lead agendado pelo ${String(b.origem||'').replace(/[^A-Za-z ]/g,'').slice(0,20)==='Instagram'?'Instagram (IA do Direct)':'site'}.\nNome: ${nome}${assunto ? `\nInteresse: ${assunto}` : ''}\nData e horário: ${dia.split('-').reverse().join('/')}, às ${hora}\nWhatsApp: ${fmt}\nAbrir conversa: https://wa.me/55${zap}\n\nEnviar o link da videochamada para o WhatsApp acima.`,
         start: { dateTime: iso(ini), timeZone: 'America/Fortaleza' },
         end: { dateTime: iso(fim), timeZone: 'America/Fortaleza' },
         reminders: {
