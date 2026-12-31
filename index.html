@@ -599,7 +599,6 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .ct-sub{color:#cfcfd6;font-size:16.5px;max-width:70ch;margin-bottom:22px}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
 .ct fieldset{min-width:0}
-.ct aside{position:sticky;top:84px}
 .ct-card{background:linear-gradient(180deg,#1a1710,#111015);border:1px solid var(--gold3);border-radius:18px;padding:22px;margin-bottom:18px}
 .ct-passo{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;margin-bottom:14px;float:left;width:100%}
 .ct-passo i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#14110a}
@@ -652,20 +651,23 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .sv ul{list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.45;color:#efe9d8;margin-bottom:22px}
 .sv li::before{color:var(--gold)}
 .sv .btn{margin-top:auto;justify-content:center;text-align:center}
-.of{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:28px;border:1.5px solid var(--gold);border-radius:20px;background:#131116;color:#efe9d8}
-.of::backdrop{background:rgba(0,0,0,.74)}
-.of h3{margin:0 44px 8px 0;font-size:25px;line-height:1.25;color:#fff;font-weight:800;text-wrap:balance}
-.of>p{margin:0 0 16px;font-size:16px}
-.of ul{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.of li{padding:14px 16px;border:1px solid #5d4d20;border-radius:14px;background:#0d0c0f;font-size:14.5px;line-height:1.45}
-.of li b{display:block;color:var(--gold2);font-size:16px;margin-bottom:3px}
-.of li small{display:block;margin-top:6px;color:#c9c4b6;font-size:13px}
-.of .ct-pagar{display:block;text-align:center;padding:13px 20px;line-height:1.3}.of .ct-pagar small{display:block;margin-top:2px;font-size:14px;font-weight:600}
-.of .ct-pagar+.ct-pagar{margin-top:10px;background:transparent;color:#fff;border:1.5px solid #8f7a3d;box-shadow:none}
-.of .of-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#0d0c0f;color:#fff;border:1px solid #5d4d20;font-size:24px;line-height:1;cursor:pointer}
-.of .ct-nota{margin:14px 0 0}
-.of-b{position:sticky;bottom:-28px;margin:0 -28px;padding:12px 28px 14px;background:#131116}
-@media (max-width:640px){.of{padding:20px 16px}.of-b{bottom:-20px;margin:0 -16px;padding:10px 16px 14px}.of ul{grid-template-columns:1fr;gap:8px}.of li{padding:12px 14px}.of h3{font-size:21px}.of .ct-pagar{font-size:16px;padding:11px 12px}}
+.of{width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:26px 28px 20px;border:0;border-radius:22px;background:linear-gradient(180deg,#fbe9a9,#e6c560 42%,#d4af37 76%);color:#14110a;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(212,175,55,.35)}
+.of::backdrop{background:rgba(0,0,0,.76)}
+.of .of-selo{display:inline-block;margin:0 0 8px;padding:4px 13px;border-radius:99px;background:#14110a;color:#f6dc85;font-size:13.5px;font-weight:700}
+.of h3{margin:0 44px 6px 0;font-size:26px;line-height:1.22;color:#14110a;font-weight:800;text-wrap:balance}
+.of>p{margin:0 0 14px;font-size:16px;font-weight:500}
+.of ul{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.of li{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border:1px solid rgba(20,17,10,.2);border-radius:16px;background:rgba(255,252,240,.62);font-size:14.5px;line-height:1.42}
+.of li img{display:block;width:100%;height:auto;border-radius:10px}
+.of li b{display:block;color:#14110a;font-size:16.5px;line-height:1.25;margin-bottom:3px}
+.of li small{display:block;margin-top:5px;color:#54430f;font-size:13px;line-height:1.35}
+.of .ct-pagar{display:block;text-align:center;padding:13px 20px;line-height:1.3;background:#14110a;color:#ffe08a;box-shadow:none}.of .ct-pagar small{display:block;margin-top:2px;font-size:14px;font-weight:600}
+.of .ct-pagar+.ct-pagar{background:transparent;color:#14110a;border:2px solid #14110a}
+.of .of-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#14110a;color:#ffe08a;border:0;font-size:24px;line-height:1;cursor:pointer}
+.of .ct-nota{margin:0;color:#3a2e0a;font-size:14px}
+.of :focus-visible{outline:3px solid #14110a;outline-offset:2px}
+.of-b{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;bottom:-20px;margin:0 -28px;padding:10px 28px 14px;background:#d4af37}
+@media (max-width:760px){.of{padding:18px 14px 14px}.of-b{grid-template-columns:1fr;gap:8px;bottom:-14px;margin:0 -14px;padding:8px 14px 12px}.of ul{grid-template-columns:1fr;gap:8px}.of li{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px;font-size:14px}.of h3{font-size:21px}.of .ct-pagar{font-size:16px;padding:10px 12px}}
 @media (max-width:980px){.ct,.svs{grid-template-columns:1fr}.ct aside{position:static}.ct-nota{margin-top:16px}}
 @media (max-width:640px){
 .ct-card{padding:18px 16px}
@@ -737,7 +739,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
           <h4 id="ctNome">IA CHAT J2C, plano Anual</h4>
           <div class="p" id="ctPreco">R$ 900,00</div>
           <p id="ctMes">equivale a R$ 75,00 por mês</p>
-          <ul><li id="ctQtd">1.000 respostas com IA por mês</li><li>Atendimento com IA 24 horas no Direct e nos comentários</li><li>Acesso por e-mail depois da confirmação do pagamento</li><li>7 dias para cancelar e receber tudo de volta</li></ul>
+          <ul id="ctVant"><li id="ctQtd">1.000 respostas com IA por mês</li><li>Atendimento com IA 24 horas no Direct e nos comentários</li><li>IA que entende o negócio de cada pessoa e não repete respostas</li><li>Pix, QR code e link de pagamento dentro da conversa</li><li>Recuperação de quem parou de responder</li><li>Funil de vendas, com quem está mais perto de comprar</li><li>Vendas e contatos de cada anúncio</li><li>Áudios gravados com a sua voz</li><li>Resumo pronto para a equipe assumir a conversa</li><li>Alerta de cliente irritado</li><li>Montagem automática a partir do seu site e do seu Instagram</li><li>IA Suporte no painel, a qualquer hora</li><li>Valor fixo em reais, sem cobrança por contato</li><li>Acesso por e-mail depois da confirmação do pagamento</li></ul>
         </div>
         <ul class="ct-selos">
           <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><rect x="9" y="11" width="6" height="4.5" rx="1"/><path d="M10 11V9.6a2 2 0 0 1 4 0V11"/></svg><span><b>Compra segura</b>Pagamento por Pix ou cartão, com pedido registrado</span></li>
@@ -748,6 +750,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     </form>
     <dialog class="of" id="ofPacote" aria-labelledby="ofTit">
       <button type="button" class="of-x" id="ofX" aria-label="Voltar ao formulário">×</button>
+      <p class="of-selo">Pacote adicional</p>
       <h3 id="ofTit">Quer acompanhar de perto o que a IA vende para você?</h3>
       <p id="ofTexto"></p>
       <ul id="ofLista"></ul>
@@ -807,12 +810,12 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function planos(l){(l||[]).forEach(function(x){if(!P[x.id])return;P[x.id]=x});tela()}
   function atualizar(){fetch('/api/contratar').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){auto=!!j.auto;$('ctPag').hidden=!auto;
     if(!auto){$('ctSub').textContent='Preencha os seus dados e pague por Pix ou cartão. Assim que a J2C conferir o pagamento, você recebe o acesso por e-mail.';$('ctGar').textContent='Para pedir, basta uma mensagem para a J2C Digital pelo WhatsApp ou pelo e-mail contato@j2cdigital.com.'}
-    oferta=j.extra||null;planos(j.planos)}).catch(function(){})}
+    oferta=j.extra||null;if(j.vantagens&&j.vantagens.length){var u=$('ctVant');while(u.children.length>1)u.removeChild(u.lastChild);j.vantagens.forEach(function(v){var i=document.createElement('li');i.textContent=v;u.appendChild(i)})}planos(j.planos)}).catch(function(){})}
   // Adicional opcional: aparece quando a pessoa toca em pagar, com o total de cada escolha. Sem os dados do sistema, segue direto para o pagamento.
   function botao(id,t,total){var s=document.createElement('small');s.textContent=total;$(id).textContent=t;$(id).appendChild(s)}
   function oferecer(){var p=P[campo('periodo').value],x=oferta.precos[p.periodo],por=!auto?'':campo('forma').value==='cartao'?' no cartão':' por Pix';
     $('ofTexto').textContent='O seu plano '+p.titulo+' já está completo. O '+oferta.nome+' é um adicional opcional: '+x.preco+(p.periodo==='mensal'?' por mês.':', '+x.porMes+'.');
-    var l=$('ofLista');l.textContent='';oferta.recursos.forEach(function(r){var i=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small');b.textContent=r.nome;s.textContent=r.limite;i.appendChild(b);i.appendChild(document.createTextNode(r.faz+' '+r.porque));i.appendChild(s);l.appendChild(i)});
+    var l=$('ofLista');l.textContent='';oferta.recursos.forEach(function(r){var i=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small'),g=document.createElement('img');g.width=480;g.height=360;g.alt='';g.src='img/pacote/'+(r.id||'rendeu')+'.webp';b.textContent=r.nome;s.textContent=r.limite;t.appendChild(b);t.appendChild(document.createTextNode(r.curto||r.faz));t.appendChild(s);i.appendChild(g);i.appendChild(t);l.appendChild(i)});
     botao('ofSim',x.incluir||'Incluir por apenas + '+x.preco,(x.detalhe||'')+'Total com o plano: '+br(p.valor+x.valor)+por);botao('ofNao','Seguir só com o plano','Total: '+p.preco+por);$('ofPacote').showModal();$('ofPacote').scrollTop=0}
   $('ofX').onclick=function(){$('ofPacote').close()};$('ofSim').onclick=function(){$('ofPacote').close();enviar(true)};$('ofNao').onclick=function(){$('ofPacote').close();enviar(false)};
   function erro(t,link){var e=$('ctErro');e.textContent=t;e.hidden=!t;if(link){var a=document.createElement('a');a.href='https://ia-chat-j2c.vercel.app/contratar?plano='+campo('periodo').value;a.textContent='Abrir a página de contratação';e.appendChild(document.createTextNode(' '));e.appendChild(a)}if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
