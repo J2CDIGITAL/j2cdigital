@@ -813,7 +813,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function oferecer(){var p=P[campo('periodo').value],x=oferta.precos[p.periodo],por=!auto?'':campo('forma').value==='cartao'?' no cartão':' por Pix';
     $('ofTexto').textContent='O seu plano '+p.titulo+' já está completo. O '+oferta.nome+' é um adicional opcional: '+x.preco+(p.periodo==='mensal'?' por mês.':', '+x.porMes+'.');
     var l=$('ofLista');l.textContent='';oferta.recursos.forEach(function(r){var i=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small');b.textContent=r.nome;s.textContent=r.limite;i.appendChild(b);i.appendChild(document.createTextNode(r.faz+' '+r.porque));i.appendChild(s);l.appendChild(i)});
-    botao('ofSim','Incluir por apenas + '+x.preco,'Total com o plano: '+br(p.valor+x.valor)+por);botao('ofNao','Seguir só com o plano','Total: '+p.preco+por);$('ofPacote').showModal();$('ofPacote').scrollTop=0}
+    botao('ofSim',x.incluir||'Incluir por apenas + '+x.preco,(x.detalhe||'')+'Total com o plano: '+br(p.valor+x.valor)+por);botao('ofNao','Seguir só com o plano','Total: '+p.preco+por);$('ofPacote').showModal();$('ofPacote').scrollTop=0}
   $('ofX').onclick=function(){$('ofPacote').close()};$('ofSim').onclick=function(){$('ofPacote').close();enviar(true)};$('ofNao').onclick=function(){$('ofPacote').close();enviar(false)};
   function erro(t,link){var e=$('ctErro');e.textContent=t;e.hidden=!t;if(link){var a=document.createElement('a');a.href='https://ia-chat-j2c.vercel.app/contratar?plano='+campo('periodo').value;a.textContent='Abrir a página de contratação';e.appendChild(document.createTextNode(' '));e.appendChild(a)}if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
   f.addEventListener('change',tela);
