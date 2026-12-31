@@ -831,7 +831,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     var livre=function(){ocupado=false;$('ctBtn').disabled=false;tela()};
     fetch('/api/contratar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
       .then(function(r){return r.json()}).then(function(j){
-        if(j.destino){if(window.fbq)fbq('trackCustom','CliqueContratarOuEntrar');location.href=j.destino;setTimeout(livre,8000);return}
+        if(j.destino){if(window.fbq){fbq('track','InitiateCheckout',{value:b.valor,currency:'BRL',content_name:'IA CHAT J2C '+b.periodo});fbq('trackCustom','CliqueContratarOuEntrar')}location.href=j.destino;setTimeout(livre,8000);return}
         if('extra' in j)oferta=j.extra;if(j.planos)planos(j.planos);livre();
         if(j.erro)erro(j.erro);else erro('O pagamento não abriu agora, e nada foi cobrado. Tente de novo em instantes ou siga por aqui:',true)
       }).catch(function(){livre();erro('A conexão falhou, e nada foi cobrado. Tente de novo ou siga por aqui:',true)})
