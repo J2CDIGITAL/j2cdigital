@@ -51,7 +51,7 @@ REGRAS
 
 const PLANOS = (process.env.PLANOS_IA_CHAT || '').trim();
 const IA_CHAT_URL = process.env.IA_CHAT_URL || 'https://ia-chat-j2c.vercel.app';
-let baseCache = { t: 0, texto: '', funcoes: '' };
+let baseCache = { t: 0, texto: '', funcoes: '', estrategia: '' };
 // Base de conhecimento do sistema IA CHAT J2C (planos, links, regras): o que mudar lá vale aqui. Atualiza a cada 2 minutos.
 async function baseDoSistema() {
   const k = process.env.SITE_KNOWLEDGE_KEY;
@@ -59,14 +59,14 @@ async function baseDoSistema() {
   if (Date.now() - baseCache.t < 120000) return baseCache.texto;
   try {
     const r = await fetch(IA_CHAT_URL + '/api/site/conhecimento', { headers: { 'x-site-key': k }, signal: AbortSignal.timeout(5000) });
-    if (r.ok) { const j = await r.json(); baseCache = { t: Date.now(), texto: String(j.texto || ''), funcoes: String(j.funcoes || '') }; }
+    if (r.ok) { const j = await r.json(); baseCache = { t: Date.now(), texto: String(j.texto || ''), funcoes: String(j.funcoes || ''), estrategia: String(j.estrategia || '') }; }
     else baseCache.t = Date.now() - 90000;
   } catch (e) { baseCache.t = Date.now() - 90000; }
   return baseCache.texto;
 }
 async function sistemaFinal() {
   const base = await baseDoSistema();
-  return SISTEMA.replace('%FUNCOES%', () => baseCache.funcoes || FUNCOES) + '\n\nPLANOS E LINKS DE PAGAMENTO DO IA CHAT J2C\n' + ([PLANOS, base].filter(Boolean).join('\n\n') || '(vazio: ainda sem planos e links cadastrados)');
+  return SISTEMA.replace('%FUNCOES%', () => baseCache.funcoes || FUNCOES) + '\n\nPLANOS E LINKS DE PAGAMENTO DO IA CHAT J2C\n' + ([PLANOS, base].filter(Boolean).join('\n\n') || '(vazio: ainda sem planos e links cadastrados)') + (baseCache.estrategia ? '\n\n' + baseCache.estrategia : '');
 }
 
 // Instruções do momento em que a pessoa está no agendamento. O contexto vem do navegador, por isso só entra se tiver o formato certo.
