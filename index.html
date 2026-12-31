@@ -652,6 +652,19 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 .sv ul{list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.45;color:#efe9d8;margin-bottom:22px}
 .sv li::before{color:var(--gold)}
 .sv .btn{margin-top:auto;justify-content:center;text-align:center}
+.of{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:28px;border:1.5px solid var(--gold);border-radius:20px;background:#131116;color:#efe9d8}
+.of::backdrop{background:rgba(0,0,0,.74)}
+.of h3{margin:0 44px 8px 0;font-size:25px;line-height:1.25;color:#fff;font-weight:800;text-wrap:balance}
+.of>p{margin:0 0 16px;font-size:16px}
+.of ul{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.of li{padding:14px 16px;border:1px solid #5d4d20;border-radius:14px;background:#0d0c0f;font-size:14.5px;line-height:1.45}
+.of li b{display:block;color:var(--gold2);font-size:16px;margin-bottom:3px}
+.of li small{display:block;margin-top:6px;color:#c9c4b6;font-size:13px}
+.of .ct-pagar+.ct-pagar{margin-top:10px;background:transparent;color:#fff;border:1.5px solid #8f7a3d;box-shadow:none}
+.of .of-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#0d0c0f;color:#fff;border:1px solid #5d4d20;font-size:24px;line-height:1;cursor:pointer}
+.of .ct-nota{margin:14px 0 0}
+.of-b{position:sticky;bottom:-28px;margin:0 -28px;padding:12px 28px 14px;background:#131116}
+@media (max-width:640px){.of{padding:20px 16px}.of-b{bottom:-20px;margin:0 -16px;padding:10px 16px 14px}.of ul{grid-template-columns:1fr;gap:8px}.of li{padding:12px 14px}.of h3{font-size:21px}.of .ct-pagar{font-size:16px;padding:14px 12px}}
 @media (max-width:980px){.ct,.svs{grid-template-columns:1fr}.ct aside{position:static}.ct-nota{margin-top:16px}}
 @media (max-width:640px){
 .ct-card{padding:18px 16px}
@@ -732,6 +745,14 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
         </ul>
       </aside>
     </form>
+    <dialog class="of" id="ofPacote" aria-labelledby="ofTit">
+      <button type="button" class="of-x" id="ofX" aria-label="Voltar ao formulário">×</button>
+      <h3 id="ofTit">Quer acompanhar de perto o que a IA vende para você?</h3>
+      <p id="ofTexto"></p>
+      <ul id="ofLista"></ul>
+      <div class="of-b"><button type="button" class="btn primary ct-pagar" id="ofSim"></button><button type="button" class="btn ct-pagar" id="ofNao"></button></div>
+      <p class="ct-nota">Você pode incluir ou retirar o pacote depois, dentro do sistema. A garantia de 7 dias vale para os dois.</p>
+    </dialog>
     <p class="ct-nota">O consumo do WhatsApp oficial é cobrado à parte pela Meta, diretamente do cliente.</p>
 
     <h3 class="ct-h3" style="margin-top:64px">Serviços sob medida, todos com inteligência artificial</h3>
@@ -763,10 +784,11 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
 </section>
 <script>
 (function(){
-  var f=document.getElementById('ctForm'),$=function(i){return document.getElementById(i)},auto=true,ocupado=false;
+  var f=document.getElementById('ctForm'),$=function(i){return document.getElementById(i)},auto=true,ocupado=false,oferta=null;
   var P={};
+  var br=function(x){return 'R$ '+x.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')};
   [['mensal','Mensal',1,100,180],['semestral','Semestral',6,500,950],['anual','Anual',12,900,1650]].forEach(function(d){['basico','pro'].forEach(function(n,i){
-    var v=d[3+i],br=function(x){return 'R$ '+x.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')};
+    var v=d[3+i];
     P[(i?'pro-':'')+d[0]]={nivel:n,periodo:d[0],nome:d[1],titulo:(i?'Pro ':'Básico ')+d[0],preco:br(v),valor:v,porMes:d[2]===1?'por mês':'equivale a '+br(v/d[2])+' por mês',cartao:d[2]===1?'Renova sozinho todo mês. Você cancela quando quiser.':'Em até '+d[2]+'x. Os juros variam conforme o cartão e aparecem antes de você confirmar.'}})});
   // Os três períodos mostram os valores do nível escolhido (Básico ou Pro).
   function nivel(){var pro=campo('nivel').value==='pro';f.querySelectorAll('#ctPlanos input').forEach(function(i){i.value=(pro?'pro-':'')+i.value.replace('pro-','');var x=P[i.value],s=i.nextElementSibling;s.querySelector('strong').textContent=x.preco;s.querySelector('em').textContent=x.porMes});
@@ -784,22 +806,31 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
   function planos(l){(l||[]).forEach(function(x){if(!P[x.id])return;P[x.id]=x});tela()}
   function atualizar(){fetch('/api/contratar').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){auto=!!j.auto;$('ctPag').hidden=!auto;
     if(!auto){$('ctSub').textContent='Preencha os seus dados e pague por Pix ou cartão. Assim que a J2C conferir o pagamento, você recebe o acesso por e-mail.';$('ctGar').textContent='Para pedir, basta uma mensagem para a J2C Digital pelo WhatsApp ou pelo e-mail contato@j2cdigital.com.'}
-    planos(j.planos)}).catch(function(){})}
+    oferta=j.extra||null;planos(j.planos)}).catch(function(){})}
+  // Adicional opcional: aparece quando a pessoa toca em pagar, com o total de cada escolha. Sem os dados do sistema, segue direto para o pagamento.
+  function oferecer(){var p=P[campo('periodo').value],x=oferta.precos[p.periodo],por=!auto?'':campo('forma').value==='cartao'?' no cartão':' por Pix';
+    $('ofTexto').textContent='O seu plano '+p.titulo+' já está completo. O '+oferta.nome+' é um adicional opcional: '+x.preco+(p.periodo==='mensal'?' por mês.':', '+x.porMes+'.');
+    var l=$('ofLista');l.textContent='';oferta.recursos.forEach(function(r){var i=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small');b.textContent=r.nome;s.textContent=r.limite;i.appendChild(b);i.appendChild(document.createTextNode(r.faz+' '+r.porque));i.appendChild(s);l.appendChild(i)});
+    $('ofSim').textContent='Quero incluir: '+br(p.valor+x.valor)+por;$('ofNao').textContent='Seguir só com o plano: '+p.preco+por;$('ofPacote').showModal();$('ofPacote').scrollTop=0}
+  $('ofX').onclick=function(){$('ofPacote').close()};$('ofSim').onclick=function(){$('ofPacote').close();enviar(true)};$('ofNao').onclick=function(){$('ofPacote').close();enviar(false)};
   function erro(t,link){var e=$('ctErro');e.textContent=t;e.hidden=!t;if(link){var a=document.createElement('a');a.href='https://ia-chat-j2c.vercel.app/contratar?plano='+campo('periodo').value;a.textContent='Abrir a página de contratação';e.appendChild(document.createTextNode(' '));e.appendChild(a)}if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
   f.addEventListener('change',tela);
   f.addEventListener('submit',function(ev){
     ev.preventDefault();if(ocupado)return;erro('');
-    var b={aceite:campo('aceite').checked,valor:P[campo('periodo').value].valor};
+    if(oferta&&$('ofPacote').showModal)oferecer();else enviar(false)
+  });
+  function enviar(extra){
+    var p=P[campo('periodo').value],b={aceite:campo('aceite').checked,extra:extra?'sim':'',valor:p.valor+(extra?oferta.precos[p.periodo].valor:0)};
     ['periodo','empresa','nome','email','telefone','instagram','forma','email_mp','site'].forEach(function(n){b[n]=campo(n).value});
     ocupado=true;$('ctBtn').disabled=true;$('ctBtn').textContent='Preparando o pagamento...';
     var livre=function(){ocupado=false;$('ctBtn').disabled=false;tela()};
     fetch('/api/contratar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
       .then(function(r){return r.json()}).then(function(j){
         if(j.destino){if(window.fbq)fbq('trackCustom','CliqueContratarOuEntrar');location.href=j.destino;setTimeout(livre,8000);return}
-        if(j.planos)planos(j.planos);livre();
+        if('extra' in j)oferta=j.extra;if(j.planos)planos(j.planos);livre();
         if(j.erro)erro(j.erro);else erro('O pagamento não abriu agora, e nada foi cobrado. Tente de novo em instantes ou siga por aqui:',true)
       }).catch(function(){livre();erro('A conexão falhou, e nada foi cobrado. Tente de novo ou siga por aqui:',true)})
-  });
+  }
   tela();
   if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();atualizar()}},{rootMargin:'1200px'});o.observe(f)}else atualizar();
 })();

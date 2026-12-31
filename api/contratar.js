@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
       const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
       if (b.site) return res.status(200).json({ destino: '/' }); // campo-armadilha para robôs
       corpo = {};
-      for (const k of ['periodo', 'empresa', 'nome', 'email', 'telefone', 'instagram', 'forma', 'email_mp']) corpo[k] = String(b[k] || '').slice(0, 160);
+      for (const k of ['periodo', 'empresa', 'nome', 'email', 'telefone', 'instagram', 'forma', 'email_mp', 'extra']) corpo[k] = String(b[k] || '').slice(0, 160);
       corpo.valor = Number(b.valor);
       corpo.aceite = b.aceite === true;
     }
