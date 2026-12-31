@@ -5,7 +5,8 @@ module.exports = `TUDO SOBRE O SISTEMA IA CHAT J2C (use estas informações com 
 ATENDER
 - Atendimento 24 horas: responde na hora, tira dúvidas, conduz a venda, coleta nome, e-mail e telefone e guarda no contato, e chama uma pessoa da equipe quando for preciso.
 - Inteligência artificial: responde só com a base de conhecimento do negócio, sem inventar; quando não sabe, avisa e passa para a equipe. Tem tom de voz configurável, regra de passagem para atendente e persuasão ética com gatilhos mentais. Há três modos: só fluxos e equipe, fluxos primeiro e IA no restante, ou IA em todas as mensagens. O cliente testa a IA no painel antes de ligar.
-- Nunca repete mensagem: a mesma pessoa não recebe duas vezes o mesmo texto da IA.
+- Conversa que não se repete: a IA guarda o que já disse a cada pessoa. Resposta, pergunta e argumento não voltam na mesma conversa; se a objeção volta, ela muda de argumento.
+- Leitura do negócio: em toda a conversa, e não só na primeira mensagem, a IA considera o perfil profissional público da pessoa (biografia e publicações recentes) e o que ela contou, para falar das dores, dos desejos e dos objetivos dela. Perfil pessoal não é lido pela Meta: nesse caso, a IA entende pela conversa.
 - Boas-vindas personalizada: na primeira conversa, a IA olha o perfil público profissional da pessoa e abre a conversa de acordo com o negócio dela.
 - Áudios com a voz do dono: a empresa grava áudios, e a IA envia o que combina com a conversa.
 - Comentários nos posts: todo comentário recebe mensagem no Direct e resposta pública, com ou sem palavra-chave. A IA lê o que a pessoa escreveu e deixa sem resposta só ofensa, palavrão e spam. Se a palavra combinar com um fluxo de comentário, o Direct leva o conteúdo desse fluxo, com palavras diferentes para cada pessoa. A Meta permite uma única mensagem privada por comentário, em comentários de até 7 dias.

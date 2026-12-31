@@ -354,7 +354,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Atendimento 24 horas"><img src="img/f/atendimento.webp" width="800" height="600" alt="Tela do sistema: Atendimento 24 horas" loading="lazy"></button><h3>Atendimento 24 horas</h3><p>A IA responde na hora, tira dúvidas e conduz a venda, inclusive à noite e no fim de semana.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Base de conhecimento"><img src="img/f/conhecimento.webp" width="800" height="600" alt="Tela do sistema: Base de conhecimento" loading="lazy"></button><h3>Base de conhecimento</h3><p>A IA responde só com o que você ensinou, sem inventar preço, prazo ou condição.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Comentários dos posts"><img src="img/f/comentarios.webp" width="800" height="600" alt="Tela do sistema: Comentários dos posts" loading="lazy"></button><h3>Comentários dos posts</h3><p>Todo comentário recebe mensagem no Direct e resposta pública. Só ofensa e spam ficam de fora.</p></article>
-      <article class="fn"><button type="button" aria-label="Ampliar a tela: Boas-vindas personalizada"><img src="img/f/boasvindas.webp" width="800" height="600" alt="Tela do sistema: Boas-vindas personalizada" loading="lazy"></button><h3>Boas-vindas personalizada</h3><p>Na primeira conversa, a IA cumprimenta cada pessoa de acordo com o perfil dela.</p></article>
+      <article class="fn"><button type="button" aria-label="Ampliar a tela: Boas-vindas personalizada"><img src="img/f/boasvindas.webp" width="800" height="600" alt="Tela do sistema: Boas-vindas personalizada" loading="lazy"></button><h3>Boas-vindas personalizada</h3><p>A IA lê o perfil profissional de cada pessoa e conversa sobre o negócio dela, sem repetir resposta nem pergunta.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Áudios com a sua voz"><img src="img/f/audios.webp" width="800" height="600" alt="Tela do sistema: Áudios com a sua voz" loading="lazy"></button><h3>Áudios com a sua voz</h3><p>Você grava uma vez, e a IA envia o áudio que combina com cada conversa.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Fluxos automáticos"><img src="img/f/fluxos.webp" width="800" height="600" alt="Tela do sistema: Fluxos automáticos" loading="lazy"></button><h3>Fluxos automáticos</h3><p>Uma palavra, um comentário ou um botão dispara a resposta que você preparou, com links e arquivos.</p></article>
       <article class="fn"><button type="button" aria-label="Ampliar a tela: Menu de perguntas prontas"><img src="img/f/menu.webp" width="800" height="600" alt="Tela do sistema: Menu de perguntas prontas" loading="lazy"></button><h3>Menu de perguntas prontas</h3><p>Quem abre o seu Direct já encontra as perguntas mais comuns para tocar.</p></article>
@@ -1012,7 +1012,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
       st.full=n;st.name=n.split(/\s+/)[0].slice(0,40);st.mode='tel';typing(function(){add('Prazer, '+st.name+'! Qual é o seu WhatsApp com DDD? Preciso dele porque é por lá que o Joelce envia o link da videochamada e a equipe acompanha você.','bot')});return ''}
     if(st.mode==='tel'){var z=zap(t);if(z){pedirConf(z);return ''}
       if(/[A-Za-zÀ-ú]/.test(t)&&String(t).replace(/\D/g,'').length<8)return 'whatsapp';
-      typing(function(){add('Quase lá! Faltou algum número. Digite o WhatsApp com DDD e os 9 dígitos, por exemplo 85 98888-7777.','bot')});return ''}
+      typing(function(){add(novo(['Quase lá! Faltou algum número. Digite o WhatsApp com DDD e os 9 dígitos, por exemplo 85 98888-7777.','Contei os dígitos e o número ainda está curto. São 11 ao todo: o DDD, o 9 e mais oito.','Esse número ainda não fechou. Se for mais fácil, a reserva também é feita pelo WhatsApp da J2C: (85) 8899-0463.']),'bot')});return ''}
     if(st.mode==='conf'){var c=norm(t).trim(),z2=zap(t);if(z2){pedirConf(z2);return ''}
       if(/^(s|sim|isso|correto|certo|ok|confirmo|confirmado|esta (certo|correto)|pode|perfeito|exato)\b/.test(c)&&!/\?/.test(c)){confirmar();return ''}
       if(/corrig|errad|incorret|^nao[.! ]*$/.test(c)){corrigir();return ''}
@@ -1020,6 +1020,9 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     return null
   }
   function reply(t){var s=t.toLowerCase();for(var i=0;i<R.length;i++){if(R[i][0].test(s))return R[i][1]}return 'Entendi! Você quer vender mais, atender melhor, ter um site ou organizar a empresa com um sistema? Se preferir, posso agendar uma videochamada gratuita.'}
+  // Nenhuma frase fixa sai duas vezes na mesma conversa.
+  var DITAS={};
+  function novo(l){for(var i=0;i<l.length;i++)if(!DITAS[l[i]]){DITAS[l[i]]=1;return l[i]}return 'Para não deixar você esperando, a equipe da J2C continua este atendimento no WhatsApp: https://wa.me/558588990463'}
   function linkar(t){var e=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');e=e.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40)+(u.length>48?'…':'')+'</a>'});return e.replace(/\n/g,'<br>')}
   function send(t){
     t=(t||'').trim();if(!t)return;add(t,'me');ci.value='';chips.innerHTML='';
@@ -1031,11 +1034,11 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;letter-spacing:-.02em}
     var chipsPadrao=['Quero contratar o IA CHAT J2C','Como funciona a IA?','Quero agendar uma videochamada'];
     var tp=document.createElement('div');tp.className='b bot';tp.textContent='Digitando...';cm.appendChild(tp);cm.scrollTop=cm.scrollHeight;
     var fim=function(txt,ag,sair){tp.remove();HIST.push({role:'assistant',content:txt});add(linkar(txt),'bot',true);if(etapa&&!sair){botoes();return}if(etapa){st.mode=''}if(ag){setTimeout(agendar,500)}else{setChips(chipsPadrao)}};
-    if(!LIVE){setTimeout(function(){fim(etapa?RES[etapa]:reply(t),false)},650);return}
+    if(!LIVE){setTimeout(function(){fim(novo([etapa?RES[etapa]:reply(t)]),false)},650);return}
     var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:HIST.slice(-12),etapa:etapa,ctx:{dia:st.day?st.day.label:'',hora:st.time}}),signal:ctl.signal})
-      .then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(j&&j.ok&&j.texto){fim(j.texto,!!j.agendar,!!j.sair)}else{fim(etapa?RES[etapa]:reply(t),false)}})
-      .catch(function(){clearTimeout(to);fim(etapa?RES[etapa]:reply(t),false)})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:HIST.slice(-40),etapa:etapa,ctx:{dia:st.day?st.day.label:'',hora:st.time}}),signal:ctl.signal})
+      .then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(j&&j.ok&&j.texto){fim(j.texto,!!j.agendar,!!j.sair)}else{fim(novo([etapa?RES[etapa]:reply(t)]),false)}})
+      .catch(function(){clearTimeout(to);fim(novo([etapa?RES[etapa]:reply(t)]),false)})
   }
   function open(mode,servico){cw.classList.add('on');fab.setAttribute('aria-expanded','true');
     if(servico){agendarServico(servico);return}
