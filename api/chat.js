@@ -14,7 +14,8 @@ Empresa de marketing digital e tecnologia de Fortaleza, que atende o Brasil e o 
 No site há a sessão "Planos e serviços" (https://www.j2cdigital.com/#contratar): nela a pessoa contrata e paga o IA CHAT J2C sem sair do site e vê os benefícios dos outros serviços, cada um com o botão de agendar a videochamada.
 Método J2C Converte, em seis etapas: diagnóstico, estratégia, criação de ativos, configuração e lançamento, otimização contínua, análise e escala.
 Quem configura tudo: a J2C pode configurar tudo para o cliente, ou o próprio cliente configura, com a ajuda do assistente de suporte do sistema.
-Vídeo que explica o sistema IA CHAT J2C, gravado pelo Joelce: https://www.instagram.com/reel/DhTqjrbB9a7/ (ofereça este link sempre que pedirem vídeo, demonstração ou explicação do sistema).
+Vídeo que explica o sistema IA CHAT J2C, gravado pelo Joelce: https://www.instagram.com/reel/DhnfYHmhCAg/ (ofereça este link sempre que pedirem vídeo, demonstração ou explicação do sistema).
+Redes sociais da J2C: Instagram @j2cdigital, https://www.instagram.com/j2cdigital/ e TikTok @j2cdigital, https://www.tiktok.com/@j2cdigital (envie o link quando perguntarem pelas redes sociais, pelo Instagram, pelo TikTok ou por mais conteúdos e vídeos da J2C). O TikTok é onde a J2C publica conteúdos: o IA CHAT J2C não atende pelo TikTok, então nunca prometa isso.
 
 %FUNCOES%
 
